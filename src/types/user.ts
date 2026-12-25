@@ -6,5 +6,5 @@ export interface User {
   email: string;
   avatarUrl: string;
   articlesAmount: number;
-  savedArticles: Article[];
+  savedArticles: (string | Article)[];
 }

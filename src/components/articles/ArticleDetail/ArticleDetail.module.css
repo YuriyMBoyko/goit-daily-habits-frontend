@@ -1,0 +1,158 @@
+.detail {
+  background: var(--color-scheme-2-background);
+  color: var(--color-scheme-2-text);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.header,
+.content,
+.info,
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header,
+.content {
+  padding-block: 32px;
+}
+
+.header {
+  gap: 32px;
+}
+
+.info {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+}
+
+.meta strong {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 643 / 521;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.content {
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.body {
+  width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.card {
+  width: 100%;
+  padding: 32px 16px;
+  border-radius: 24px;
+  background: var(--color-scheme-1-foreground);
+  color: var(--color-scheme-1-text);
+}
+
+.heading {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card .button {
+  width: 100%;
+  font-size: inherit;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 48px;
+  }
+
+  .card {
+    width: 418px;
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .detail {
+    font-size: 18px;
+  }
+
+  .header,
+  .content {
+    flex-direction: row;
+    padding-block: 48px;
+  }
+
+  .header {
+    align-items: center;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .image {
+    width: 643px;
+  }
+
+  .content {
+    justify-content: center;
+  }
+
+  .body {
+    max-width: 865px;
+  }
+
+  .card {
+    flex-shrink: 0;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+}
