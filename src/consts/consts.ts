@@ -5,6 +5,31 @@ export const AUTH_PAGES = [
   '/register',
 ];
 
+export const isAuthPage = (pathname: string) => AUTH_PAGES.includes(pathname);
+
+export const SOCIALS = [
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/',
+  },
+  {
+    id: 'x',
+    label: 'X',
+    href: 'https://x.com/',
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    href: 'https://www.youtube.com/',
+  },
+];
+
 const LOCAL_NEXT_SITE_URL = 'http://localhost:3000';
 const LOCAL_NODE_SITE_URL = 'http://localhost:3030';
 

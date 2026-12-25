@@ -1,35 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Container from '../Container/Container';
 import css from './Footer.module.css';
-import { SITE_LOGO_STR, AUTH_PAGES } from '@/consts/consts';
-
-const socials = [
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com/',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    href: 'https://www.instagram.com/',
-  },
-  {
-    id: 'x',
-    label: 'X',
-    href: 'https://x.com/',
-  },
-  {
-    id: 'youtube',
-    label: 'YouTube',
-    href: 'https://www.youtube.com/',
-  },
-];
-
-const isAuthPage = (pathname: string) => AUTH_PAGES.includes(pathname);
+import { SITE_LOGO_STR, SOCIALS, isAuthPage } from '@/consts/consts';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -49,14 +25,13 @@ export default function Footer() {
         <div className={css.footer_top}>
           <div className={css.logo_wrapper}>
             <Link className={css.logo_link} href="/" aria-label="Home">
-              <svg
+              <Image
                 className={css.logo_icon}
+                src="/daily-habits-logo.svg"
+                alt={`${SITE_LOGO_STR} logo`}
                 width={24}
                 height={24}
-                aria-hidden="true"
-              >
-                <use href="/icons.svg#bookmark" />
-              </svg>
+              />
 
               <div className={css.logo_text}>
                 {SITE_LOGO_STR}
@@ -65,7 +40,7 @@ export default function Footer() {
           </div>
 
           <ul className={css.socials}>
-            {socials.map((item) => (
+            {SOCIALS.map((item) => (
               <li key={item.id}>
                 <a
                   className={`link-icon ${css.socials_item}`}
@@ -83,9 +58,23 @@ export default function Footer() {
           </ul>
 
           <nav className={css.nav} aria-label="Навігація у підвалі">
-            <Link href="/" className="link">Головна</Link>
-            <Link href="/articles" className="link">Статті</Link>
-            <Link href="/users" className="link">{SITE_LOGO_STR}</Link>
+            <ul className={css.nav_list}>
+              <li className={css.nav_item}>
+                <Link className={`link ${css.nav_link}`} href="/">
+                  Головна
+                </Link>
+              </li>
+              <li className={css.nav_item}>
+                <Link className={`link ${css.nav_link}`} href="/articles">
+                  Статті
+                </Link>
+              </li>
+              <li className={css.nav_item}>
+                <Link className={`link ${css.nav_link}`} href="/users">
+                  {SITE_LOGO_STR}
+                </Link>
+              </li>
+            </ul>
           </nav>
         </div>
 

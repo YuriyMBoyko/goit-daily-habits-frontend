@@ -1,0 +1,162 @@
+.nav_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nav_in_header {
+  display: none;
+}
+
+.nav_in_mobile {
+  display: flex;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav_list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nav_link {
+  font-weight: 400;
+  color: var(--color-scheme-2-text);
+}
+
+.buttons_wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;  
+}
+
+.user_profile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.nav_in_header .user_profile {
+  display: none;
+}
+
+.user_profile_link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-scheme-2-text);
+}
+
+.avatar {
+  border-radius: 100%;
+}
+
+.divider {
+  width: 1px;
+  height: 29px;
+  background: var(--color-scheme-1-border);
+}
+
+@media (min-width: 768px) {
+  .nav_in_header {
+    display: flex;
+  }
+
+  .nav_in_header .nav {
+    display: none;
+  }
+
+  .nav_in_header .buttons_wrapper {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1439px) {
+  .nav_in_header .button,
+  .nav_in_mobile .button {
+    font-size: 16px;
+    height: 32px;
+  }
+
+  .nav_in_header .nav_link,
+  .nav_in_mobile .nav_link {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .nav_in_header .buttons_wrapper_hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .nav_wrapper {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .nav_in_header {
+    display: flex;
+  }
+
+  .nav_in_header .nav {
+    display: flex;
+  }
+
+  .nav_in_mobile {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .nav_list {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .nav_in_header .user_profile {
+    display: flex;
+  }
+
+  .user_profile_link {
+    font-size: 16px;
+  }
+}
