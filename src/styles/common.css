@@ -72,11 +72,6 @@
   }
 }
 
-
-
-
-
-
 .button-secondary,
 .button-secondary-small,
 .button-secondary-icon,
@@ -168,6 +163,7 @@
   justify-content: center;
   flex-direction: row;
   gap: 8px;
+  border: 1px solid transparent;
   border-radius: 8px;
   padding: 0 8px;
   height: 27px;
@@ -176,6 +172,7 @@
   font-size: 18px;
   line-height: 1.5;
   color: var(--color-neutral-darkest);
+  background-color: transparent;
 
   &:hover,
   &:focus {
