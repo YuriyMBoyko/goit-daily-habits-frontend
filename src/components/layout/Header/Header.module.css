@@ -15,11 +15,20 @@
   align-items: center;
 }
 
+.navigation_wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
 .logo_wrapper {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  width: 126px;
   height: 40px;
   padding-top: 2px;
   padding-bottom: 2px;
@@ -27,16 +36,20 @@
 }
 
 .logo_link {
-  display: inline-block;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   text-align: center;
   color: var(--color-scheme-1-text);
+  width: 100%;
   transition: fill 0.3s ease;
 }
 
 .logo-icon {
   width: 24px;
   height: 24px;
-  fill: var(--color-scheme-1-text);
 }
 
 .logo_text {
@@ -48,6 +61,16 @@
   color: var(--color-scheme-1-text);
 }
 
-.header_nav_wrapper {
-  margin: 0 auto;
+.header_container {
+  margin-left: auto;
+}
+
+@media (min-width: 1440px) {
+  .header_container {
+    justify-content: space-between;
+  }
+
+  .menu_button {
+    display: none;
+  }
 }
