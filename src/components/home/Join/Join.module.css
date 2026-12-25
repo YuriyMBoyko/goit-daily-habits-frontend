@@ -1,0 +1,131 @@
+.section {
+  padding-block: 32px 48px;
+  background-color: var(--color-scheme-2-background);
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 418px;
+  padding: 24px 16px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--color-white);
+  background-color: var(--color-neutral-darker);
+}
+
+.banner::before,
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.banner::before {
+  inset: -9px -45px -20px 0;
+  background: url('/images/join-background.webp') center / cover no-repeat;
+}
+
+.banner::after {
+  border: 1px solid var(--color-scheme-2-border);
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.content {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  margin-block: 24px 32px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.banner .cta {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  font-size: 16px;
+  text-wrap: wrap;
+  text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+  .section {
+    padding-block: 32px;
+  }
+
+  .banner {
+    min-height: 346px;
+  }
+
+  .banner::before {
+    inset: -9px -93px -5px 0;
+  }
+
+  .content {
+    max-width: 558px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .banner .cta {
+    width: fit-content;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .banner {
+    min-height: 436px;
+    padding-inline: 64px;
+  }
+
+  .banner::before {
+    inset: 0;
+  }
+
+  .banner::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(28, 13, 43, 0.75) 0%,
+        rgba(28, 13, 43, 0.35) 55%,
+        rgba(28, 13, 43, 0.05) 100%
+      ),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.39));
+  }
+
+  .content {
+    max-width: 723px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 20px;
+  }
+
+  .banner .cta {
+    font-size: 18px;
+  }
+}
