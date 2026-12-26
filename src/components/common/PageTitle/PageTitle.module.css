@@ -1,0 +1,21 @@
+.page_title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--color-neutral-darkest);
+}
+
+@media (min-width: 768px) {
+  .page_title {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page_title {
+    font-size: 56px;
+  }
+}
