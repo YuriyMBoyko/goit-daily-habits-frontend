@@ -1,7 +1,11 @@
-export default function AuthLayout({
-  children,
-}: {
+type AuthLayoutProps = {
   children: React.ReactNode;
-}) {
-  return <>{children}</>;
+};
+
+export default async function AuthLayout({ children }: AuthLayoutProps) {
+  return (
+    <div data-bg='auth'>
+      {children}
+    </div>
+  );
 }
