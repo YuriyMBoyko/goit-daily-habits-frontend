@@ -12,6 +12,7 @@ import css from './Header.module.css';
 
 export default function Header() {
   const pathname = usePathname();
+  const isAuthHeader = isAuthPage(pathname);
   const { isOpen, toggleMenu, setHeaderHeight } = useMobileMenu();
   const headerRef = useRef<HTMLElement>(null);
 
@@ -31,7 +32,7 @@ export default function Header() {
   }, [setHeaderHeight]);
 
   return (
-    <header className={css.header} ref={headerRef}>
+    <header className={`${css.header} ref=${headerRef} ${isAuthHeader ? css.auth_header : ''}`}>
       <Container className={css.header_container}>
         <div className={css.logo_wrapper}>
           <Link className={css.logo_link} href="/" aria-label="Home">
@@ -49,7 +50,7 @@ export default function Header() {
           </Link>
         </div>
 
-        {!isAuthPage(pathname) && 
+        {!isAuthHeader && 
           <div className={css.navigation_wrapper}>
             <HeaderNavigation variant='nav_in_header'/>
 
