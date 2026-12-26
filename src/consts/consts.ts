@@ -1,8 +1,8 @@
 export const SITE_LOGO_STR = 'Щоденці';
 
 export const AUTH_PAGES = [
-  '/login',
-  '/register',
+  '/auth/login',
+  '/auth/register',
 ];
 
 export const isAuthPage = (pathname: string) => AUTH_PAGES.includes(pathname);

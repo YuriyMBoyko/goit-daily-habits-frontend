@@ -10,6 +10,20 @@
   gap: 24px;
 }
 
+.auth_footer {
+  background: transparent;
+}
+/*
+.auth_footer .footer_container {
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-scheme-1-background);
+}
+*/
+.auth_footer .auth_copy {
+  text-align: center;
+}
+
 .footer_top {
   display: flex;
   flex-direction: column;
@@ -44,6 +58,15 @@
 .logo_icon {
   width: 24px;
   height: 24px;
+}
+
+.logo_text {
+  font-family: var(--second-family);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-scheme-1-text);
 }
 
 .socials {

@@ -81,6 +81,10 @@ body {
   font-family: var(--font-family);
 }
 
+body:has([data-bg='auth']) {
+  background-color: var(--color-scheme-1-background);
+}
+
 a {
   color: inherit;
   text-decoration: none;
