@@ -1,0 +1,76 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  border-radius: 50%;
+  background-color: var(--color-electric-violet, #9a00ff);
+  animation: habitPulse 1.2s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.small {
+  gap: 5px;
+}
+
+.small .dot {
+  width: 7px;
+  height: 7px;
+}
+
+.medium {
+  gap: 8px;
+  padding: 16px;
+}
+
+.medium .dot {
+  width: 12px;
+  height: 12px;
+}
+
+.large {
+  gap: 12px;
+  padding: 24px;
+}
+
+.large .dot {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes habitPulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.45);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
