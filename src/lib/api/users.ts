@@ -1,5 +1,6 @@
 import { nextServer } from './api';
 import { User } from '@/types/user';
+import { Article } from '@/types/article';
 
 export interface GetUsersParams {
   page?: number;
@@ -12,6 +13,25 @@ export interface UsersResponse {
   totalItems: number;
   totalPages: number;
   users: User[];
+}
+
+export interface UserProfilePagination {
+  page: number;
+  perPage: number;
+  totalItems: number;
+  totalPages: number;
+  hasPrevPage?: boolean;
+  hasNextPage?: boolean;
+}
+
+export interface UserProfileResponse {
+  user: User;
+  articles: Article[];
+  pagination?: UserProfilePagination;
+  page?: number;
+  perPage?: number;
+  totalItems?: number;
+  totalPages?: number;
 }
 
 export const getCurrentUser = async () => {
@@ -41,8 +61,13 @@ export const removeSavedArticle = async (articleId: string) => {
   return response.data;
 };
 
-export const getUserProfile = async (userId: string) => {
-  const response = await nextServer.get(`/users/${userId}`);
+export const getUserProfile = async (
+  userId: string,
+  params: GetUsersParams = {},
+): Promise<UserProfileResponse> => {
+  const response = await nextServer.get<UserProfileResponse>(`/users/${userId}`, {
+    params,
+  });
   return response.data;
 };
 
