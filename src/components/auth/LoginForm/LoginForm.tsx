@@ -1,34 +1,40 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { isAxiosError } from "axios";
-import { useFormik } from "formik";
-import * as Yup from "yup";
-import toast from "react-hot-toast";
-import { useAuthStore } from "@/lib/store/authStore";
-import { loginUser } from "@/lib/api/auth";
-import styles from "./LoginForm.module.css";
+//import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { isAxiosError, AxiosError } from 'axios';
+import { Formik, Form, FormikHelpers } from 'formik';
+import * as Yup from 'yup';
+import toast from 'react-hot-toast';
+import AuthTitle from '../AuthTitle/AuthTitle';
+import FormInput from '@/components/ui/FormInput/FormInput';
+import { useAuthStore } from '@/lib/store/authStore';
+import { LoginPayload, loginUser } from '@/lib/api/auth';
+import styles from './LoginForm.module.css';
 
 const validationSchema = Yup.object({
   email: Yup.string()
-    .email("Некоректний формат пошти")
-    .required("Пошта обов'язкова"),
+    .trim()
+    .email("Будь ласка, введіть дійсну поштову адресу")
+//    .max(64, "Пошта не може бути довшою за 64 символи")
+    .required("Будь ласка, введіть пошту"),
   password: Yup.string()
-    .min(8, "Пароль має містити мінімум 8 символів")
-    .required("Пароль обов'язковий"),
+//    .min(8, "Пароль має містити мінімум 8 символів")
+    .required("Будь ласка, введіть пароль"),
 });
 
 export default function LoginForm() {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
-  const [isLoading, setIsLoading] = useState(false);
-
+//  const [isLoading, setIsLoading] = useState(false);
+  
+  const initialValues: LoginPayload = { email: '', password: '' };
+/*
   const formik = useFormik({
     initialValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
     validationSchema,
     validateOnChange: false,
@@ -39,8 +45,8 @@ export default function LoginForm() {
         const user = await loginUser(values);
         setUser(user);
 
-        toast.success("Вхід виконано успішно!");
-        router.push("/profile");
+        toast.success('Вхід виконано успішно!');
+        router.push('/profile');
       } catch (error) {
         if (isAxiosError(error)) {
           toast.error(
@@ -54,15 +60,61 @@ export default function LoginForm() {
       }
     },
   });
+*/
+  const handleSubmit = async (
+    values: LoginPayload,
+    helpers: FormikHelpers<LoginPayload>,
+  ) => {
+    try {
+
+      const user = await loginUser(values);
+
+      if (user) {
+        setUser(user);
+        toast.success('Вхід виконано успішно!');
+        helpers.resetForm();
+        router.refresh();
+        router.push('/profile');
+        return;
+      }
+
+      toast.error('Помилка входу: перевірте правильність введених даних');
+    } catch (error) {
+      const apiError = error as AxiosError;
+      const status = apiError?.response?.status;
+
+      toast.error(
+        (isAxiosError(error) && error.response?.data?.message) ||
+          "Помилка реєстрації",
+      );
+
+      if (status === 400) {
+        toast.error('Помилка входу: перевірте правильність введених даних');
+      } else if (status === 401) {
+        toast.error('Помилка входу: неправильна пошта або пароль');
+      } else {
+        toast.error('Помилка сервера: спробуйте пізніше');
+      }
+    }
+  };
 
   return (
-    <section className={styles.section}>
-      <div className={styles.wrapper}>
-        <h1 className={styles.title}>Вхід</h1>
-        <p className={styles.subtitle}>Раді знову бачити ефективну людину!</p>
+    <>
+      <AuthTitle 
+        title="Вхід"
+        subtitle="Раді знову бачити ефективну людину!"
+      />
 
-        <form onSubmit={formik.handleSubmit} className={styles.form} noValidate>
-          <div className={styles.field}>
+      <Formik
+        initialValues={initialValues}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}
+      >
+        {/* {({ isSubmitting, values, errors, touched, isValid, dirty }) => ( */}
+        {({ isSubmitting, isValid, dirty }) => (
+        <Form className={styles.form} noValidate>
+          <FormInput id="email" fieldName="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
+          {/* <div className={styles.field}>
             <label htmlFor="email" className={styles.label}>
               Пошта*
             </label>
@@ -81,9 +133,10 @@ export default function LoginForm() {
             {formik.errors.email && (
               <p className={styles.errorText}>{formik.errors.email}</p>
             )}
-          </div>
+          </div> */}
 
-          <div className={styles.field}>
+          <FormInput id="password" fieldName="password" name="password" label="Пароль*" placeholder="********" type="password" />
+          {/* <div className={styles.field}>
             <label htmlFor="password" className={styles.label}>
               Пароль*
             </label>
@@ -102,24 +155,32 @@ export default function LoginForm() {
             {formik.errors.password && (
               <p className={styles.errorText}>{formik.errors.password}</p>
             )}
-          </div>
+          </div> */}
 
           <button
             type="submit"
-            disabled={isLoading}
-            className={`button-primary ${styles.submitBtn}`}
+            disabled={ isSubmitting || !dirty || !isValid }
+            className={`button-primary ${styles.button}`}
           >
             Увійти
           </button>
-        </form>
 
-        <p className={styles.bottomText}>
-          Немає аккаунту?{" "}
-          <Link href="/register" className={styles.registerLink}>
-            Зареєструватись
-          </Link>
-        </p>
-      </div>
-    </section>
+            <p className={styles.note}>
+              <span>Немає аккаунту?{" "}</span>
+              <Link href="/auth/register" className={styles.link}>
+                Зареєструватись
+              </Link>
+            </p>
+        </Form>
+        )}
+      </Formik>
+
+      {/* <p className={styles.bottomText}>
+        Немає аккаунту?{" "}
+        <Link href="/auth/register" className={styles.registerLink}>
+          Зареєструватись
+        </Link>
+      </p> */}
+    </>
   );
 }
