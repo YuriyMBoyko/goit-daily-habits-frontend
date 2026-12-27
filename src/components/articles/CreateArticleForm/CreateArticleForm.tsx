@@ -1,11 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { ChangeEvent } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
 import styles from "./CreateArticleForm.module.css";
+import { getCategories } from "@/lib/api/categories";
+import type { Category } from "@/types/category";
+import { useRouter } from "next/navigation";
+import { isAxiosError } from "axios";
+import toast from "react-hot-toast";
+import { createArticle } from "@/lib/api/clientApi/articles";
 
 interface ArticleFormValues {
   img: File | null;
@@ -52,14 +58,47 @@ const validationSchema = Yup.object({
     .required("Введіть текст статті"),
 });
 export default function CreateArticleForm() {
+  const router = useRouter();
+
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const formik = useFormik<ArticleFormValues>({
     initialValues,
     validationSchema,
     validateOnMount: true,
-    onSubmit: (values) => {
-      console.log(values);
+
+    onSubmit: async (values) => {
+      try {
+        const formData = new FormData();
+
+        formData.append("title", values.title.trim());
+        formData.append("article", values.article.trim());
+        formData.append("category", values.category);
+
+        if (values.img) {
+          formData.append("img", values.img);
+        }
+
+        const newArticle = await createArticle(formData);
+
+        toast.success("Статтю успішно створено!");
+
+        router.push(`/articles/${newArticle._id}`);
+      } catch (error) {
+        if (isAxiosError(error)) {
+          const message =
+            error.response?.data?.response?.message ||
+            "Не вдалося створити статтю";
+
+          toast.error(message);
+        } else {
+          toast.error("Щось пішло не так. Спробуй ще раз");
+        }
+      }
     },
   });
 
@@ -75,6 +114,15 @@ export default function CreateArticleForm() {
     setImagePreview(imageUrl);
   };
 
+  const handleCancel = () => {
+    formik.resetForm();
+    setImagePreview(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   useEffect(() => {
     return () => {
       if (imagePreview) {
@@ -82,6 +130,20 @@ export default function CreateArticleForm() {
       }
     };
   }, [imagePreview]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await getCategories();
+
+        setCategories(data.categories);
+      } catch (error) {
+        console.error("Не вдалося завантажити категорії", error);
+      }
+    };
+
+    void fetchCategories();
+  }, []);
 
   return (
     <form className={styles.form} onSubmit={formik.handleSubmit} noValidate>
@@ -105,6 +167,7 @@ export default function CreateArticleForm() {
         </label>
 
         <input
+          ref={fileInputRef}
           type="file"
           id="img"
           name="img"
@@ -156,6 +219,12 @@ export default function CreateArticleForm() {
             <option value="" disabled>
               Категорія
             </option>
+
+            {categories.map((item) => (
+              <option key={item._id} value={item._id}>
+                {item.category}
+              </option>
+            ))}
           </select>
 
           <svg
@@ -195,16 +264,30 @@ export default function CreateArticleForm() {
       </div>
 
       <div className={styles.buttons}>
-        <button type="button" className={`button-secondary ${styles.btn}`}>
+        <button
+          type="button"
+          className={`button-secondary ${styles.btn}`}
+          onClick={handleCancel}
+          disabled={formik.isSubmitting}
+        >
           Відмінити
         </button>
 
         <button
           type="submit"
           className={`button-primary ${styles.btn}`}
-          disabled
+          disabled={!formik.dirty || formik.isSubmitting}
+          aria-busy={formik.isSubmitting}
         >
-          Зберегти
+          {formik.isSubmitting ? (
+            <span
+              className={styles.loader}
+              role="status"
+              aria-label="Збереження статті"
+            />
+          ) : (
+            "Зберегти"
+          )}
         </button>
       </div>
     </form>
