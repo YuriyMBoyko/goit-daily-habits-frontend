@@ -1,12 +1,101 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import type { ChangeEvent } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
 import styles from "./CreateArticleForm.module.css";
 
+interface ArticleFormValues {
+  img: File | null;
+  title: string;
+  category: string;
+  article: string;
+}
+
+const initialValues: ArticleFormValues = {
+  img: null,
+  title: "",
+  category: "",
+  article: "",
+};
+
+const validationSchema = Yup.object({
+  img: Yup.mixed<File>()
+    .required("Завантажте обкладинку статті")
+    .test(
+      "fileSize",
+      "Розмір зображення не повинен перевищувати 1 МБ",
+      (file) => !file || file.size <= 1024 * 1024,
+    )
+    .test(
+      "fileType",
+      "Дозволено лише зображення",
+      (file) => !file || file.type.startsWith("image/"),
+    ),
+
+  title: Yup.string()
+    .trim()
+    .min(2, "Мінімум 2 символи")
+    .max(40, "Максимум 40 символів")
+    .required("Введіть заголовок"),
+
+  category: Yup.string()
+    .matches(/^[a-fA-F0-9]{24}$/, "Некоректна категорія")
+    .required("Оберіть категорію"),
+
+  article: Yup.string()
+    .trim()
+    .min(12, "Мінімум 12 символів")
+    .max(3000, "Максимум 3000 символів")
+    .required("Введіть текст статті"),
+});
 export default function CreateArticleForm() {
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+
+  const formik = useFormik<ArticleFormValues>({
+    initialValues,
+    validationSchema,
+    validateOnMount: true,
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
+
+  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    void formik.setFieldValue("img", file);
+    void formik.setFieldTouched("img", true, false);
+
+    const imageUrl = URL.createObjectURL(file);
+    setImagePreview(imageUrl);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   return (
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={formik.handleSubmit} noValidate>
       <div className={styles.imageBox}>
         <p className={styles.label}>Обкладинка статті</p>
 
-        <div className={styles.imagePreview}></div>
+        <div
+          className={styles.imagePreview}
+          style={
+            imagePreview
+              ? { backgroundImage: `url("${imagePreview}")` }
+              : undefined
+          }
+        />
 
         <label
           htmlFor="img"
@@ -21,7 +110,12 @@ export default function CreateArticleForm() {
           name="img"
           accept="image/*"
           className={styles.imageInput}
+          onChange={handleImageChange}
         />
+
+        {formik.touched.img && formik.errors.img && (
+          <p className={styles.errorText}>{formik.errors.img}</p>
+        )}
       </div>
       <div className={styles.formGroup}>
         <label htmlFor="title" className={styles.label}>
@@ -31,10 +125,16 @@ export default function CreateArticleForm() {
         <input
           type="text"
           id="title"
-          name="title"
           placeholder="Введіть заголовок історії"
-          className={styles.input}
+          className={`${styles.input} ${
+            formik.touched.title && formik.errors.title ? styles.errorInput : ""
+          }`}
+          {...formik.getFieldProps("title")}
         />
+
+        {formik.touched.title && formik.errors.title && (
+          <p className={styles.errorText}>{formik.errors.title}</p>
+        )}
       </div>
 
       <div className={styles.formGroup}>
@@ -45,9 +145,12 @@ export default function CreateArticleForm() {
         <div className={styles.selectBox}>
           <select
             id="category"
-            name="category"
-            className={`${styles.input} ${styles.select}`}
-            defaultValue=""
+            className={`${styles.input} ${styles.select} ${
+              formik.touched.category && formik.errors.category
+                ? styles.errorInput
+                : ""
+            }`}
+            {...formik.getFieldProps("category")}
             required
           >
             <option value="" disabled>
@@ -64,6 +167,10 @@ export default function CreateArticleForm() {
             <use href="/icons.svg#keyboard_arrow_down" />
           </svg>
         </div>
+
+        {formik.touched.category && formik.errors.category && (
+          <p className={styles.errorText}>{formik.errors.category}</p>
+        )}
       </div>
 
       <div className={styles.formGroup}>
@@ -73,10 +180,18 @@ export default function CreateArticleForm() {
 
         <textarea
           id="article"
-          name="article"
           placeholder="Ваша стаття тут"
-          className={`${styles.input} ${styles.textarea}`}
+          className={`${styles.input} ${styles.textarea} ${
+            formik.touched.article && formik.errors.article
+              ? styles.errorInput
+              : ""
+          }`}
+          {...formik.getFieldProps("article")}
         />
+
+        {formik.touched.article && formik.errors.article && (
+          <p className={styles.errorText}>{formik.errors.article}</p>
+        )}
       </div>
 
       <div className={styles.buttons}>
