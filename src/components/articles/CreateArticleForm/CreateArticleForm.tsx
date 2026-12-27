@@ -222,7 +222,7 @@ export default function CreateArticleForm() {
 
             {categories.map((item) => (
               <option key={item._id} value={item._id}>
-                {item.category}
+                {item.name ?? item.category}
               </option>
             ))}
           </select>

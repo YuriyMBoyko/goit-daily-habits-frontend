@@ -1,6 +1,7 @@
 export interface Category {
   _id: string;
-  category: string;
+  name?: string;
+  category?: string;
 }
 
 export interface CategoriesResponse {
