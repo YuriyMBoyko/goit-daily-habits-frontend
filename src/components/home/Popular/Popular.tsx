@@ -2,6 +2,9 @@ import Container from "@/components/layout/Container/Container";
 import css from "./Popular.module.css";
 import Link from 'next/link'; 
 
+type PopularProps = {
+    title?: string;
+}; 
 //замінити на статті з бекенду, коли буде готовий запит
 const articles = [
     { _id: '1', title: 'Як сформувати звичку ранкового підйому'},
@@ -11,9 +14,9 @@ const articles = [
 ]
 
 
-export default function Popular() {
+export default function Popular({ title ='Популярні статті'}:PopularProps) {
     return <Container className={css.popular}>
-        <h2 className={css.title}>Популярні статті</h2>
+        <h2 className={css.title}>{title}</h2>
         <ul className= {css.list}>
             {articles.map(article => (
                 <li key={article._id} className={css.item}>
