@@ -12,7 +12,7 @@
   background-color: var(--color-electric-violet);
   font-family: var(--font-family);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--color-white);
   text-wrap: nowrap;
@@ -38,6 +38,13 @@
   &:disabled {
     opacity: 0.3;
     cursor: not-allowed;
+  }
+}
+
+@media (min-width: 1440px) {
+  .button_secondary,
+  .button_secondary_small{
+    font-size: 18px;
   }
 }
 
@@ -90,7 +97,7 @@
   background-color: var(--opacity-neutral-darkest-5);
   font-family: var(--font-family);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--color-neutral-darkest);
   text-wrap: nowrap;
@@ -119,6 +126,13 @@
     border: 1px solid var(--opacity-transparent);
     opacity: 0.3;
     cursor: not-allowed;
+  }
+}
+
+@media (min-width: 1440px) {
+  .button_secondary,
+  .button_secondary_small{
+    font-size: 18px;
   }
 }
 
