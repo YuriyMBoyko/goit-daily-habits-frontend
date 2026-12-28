@@ -9,7 +9,7 @@ import MobileMenuProvider from '@/components/layout/MobileMenuProvider/MobileMen
 import Header from '@/components/layout/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import MobileMenu from '@/components/layout/MobileMenu/MobileMenu';
-import { getCurrentUser } from '@/lib/api/serverApi/users';
+//import { getCurrentUser } from '@/lib/api/serverApi/users';
 
 export const metadata: Metadata = {
   title: `${SITE_LOGO_STR}`,
@@ -31,12 +31,13 @@ type RootLayoutProps = {
 };
 
 export default async function RootLayout({ children }: RootLayoutProps) {
-  const user = await getCurrentUser();
+//  const user = await getCurrentUser();
 
   return (
     <html lang='uk' className={`${inter.variable} ${manrope.variable}`}>
       <body>
-        <AuthProvider initialUser={user}>
+        {/* <AuthProvider initialUser={user}> */}
+        <AuthProvider>
           <MobileMenuProvider>
             <Header />
 

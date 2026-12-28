@@ -11,6 +11,7 @@ import { Formik, Form, FormikHelpers } from 'formik';
 import toast from 'react-hot-toast';
 import { isAxiosError, AxiosError } from 'axios';
 import Link from 'next/link';
+import Button from '@/components/ui/Button/Button';
 
 const schema = Yup.object({
   name: Yup.string()
@@ -45,9 +46,9 @@ export default function RegistrationForm() {
       if (user) {
         setUser(user);
         toast.success('Ви успішно зареєструвались!');
-        helpers.resetForm();
+        router.replace('/profile');
         router.refresh();
-        router.push('/profile');
+//        helpers.resetForm();
         return;
       }
 
@@ -88,59 +89,15 @@ export default function RegistrationForm() {
         {/* {({ isSubmitting, values, errors, touched, isValid, dirty }) => ( */}
         {({ isSubmitting, isValid, dirty }) => (
           <Form className={css.form} noValidate>
-            <FormInput id="name" fieldName="name" name="name" label="Ім'я та Прізвище*" placeholder="Ваше ім'я та прізвище" />
-            {/* <div className="form-input-wrapper">
-              <label className="form-label" htmlFor="name">Ім’я та Прізвище*</label>
-              <Field
-                id="name"
-                name="name"
-                placeholder="Ваше ім’я та прізвище"
-                className="form-input"
-              />
-              <ErrorMessage
-                name="name"
-                component="span"
-                className="form-input-error"
-              />
-            </div> */}
+            <FormInput id="name" name="name" label="Ім'я та Прізвище*" placeholder="Ваше ім'я та прізвище" />
 
-            <FormInput id="email" fieldName="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
-            {/* <div className="form-input-wrapper">
-              <label className="form-label" htmlFor="email">Пошта*</label>
-              <Field
-                id="email"
-                name="email"
-                type="email"
-                placeholder="hello@podorozhnyky.ua"
-                className="form-input"
-              />
-              <ErrorMessage
-                name="email"
-                component="span"
-                className="form-input-error"
-              />
-            </div> */}
+            <FormInput id="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
 
-            <FormInput id="password" fieldName="password" name="password" label="Пароль*" placeholder="********" type="password" />
-            {/* <div className="form-input-wrapper">
-              <label className="form-label" htmlFor="password">Пароль*</label>
-              <Field
-                id="password"
-                name="password"
-                type="password"
-                placeholder="********"
-                className="form-input"
-              />
-              <ErrorMessage
-                name="password"
-                component="span"
-                className="form-input-error"
-              />
-            </div> */}
+            <FormInput id="password" name="password" label="Пароль*" placeholder="********" type="password" />
 
     {/* <pre>{JSON.stringify({ values, errors, touched }, null, 2)}</pre> */}
 
-            <button
+            <Button
               type="submit"
               className={`button-primary ${css.button}`}
               disabled={ isSubmitting || !dirty || !isValid }
@@ -154,7 +111,7 @@ export default function RegistrationForm() {
               ) : (
                 "Зареєструватись"
               )}
-            </button>
+            </Button>
 
             <p className={css.note}>
               <span>Вже є акаунт?{" "}</span>
