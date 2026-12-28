@@ -10,6 +10,7 @@ import { useAuthStore } from '@/lib/store/authStore';
 import { useMobileMenu } from '@/contexts/MobileMenuContext';
 import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
 import { logoutUser } from '@/lib/api/auth';
+import Button from '@/components/ui/Button/Button';
 
 interface HeaderNavigationProps {
   variant?: 'nav_in_header' | 'nav_in_mobile';
@@ -63,7 +64,7 @@ return (
               {SITE_LOGO_STR}
             </Link>
           </li>
-          {user &&
+          {Boolean(user) &&
             <li className={css.nav_item}>
               <Link className={`link ${css.nav_link}`} href="/profile">
                 Мій профіль
@@ -73,17 +74,22 @@ return (
         </ul>
       </nav>
 
-      {user ? (
+      {Boolean(user) ? (
         <>
           <div className={css.buttons_wrapper}>
-            <Link className={`button-primary-small ${css.button}`} href="/new-article">
-              Опублікувати статтю
-            </Link>
+            <Button 
+              className={css.button}
+              buttonStyle='primary'
+              buttonSize='small'
+              href='/new-article'
+            >
+              Опублікувати статтю              
+            </Button>
             <div className={css.user_profile}>
-              <Link className={`link ${css.user_profile_link}`} href="/profile">
+              <Link className={`${css.user_profile_link}`} href="/profile">
                 <Image
                   className={css.avatar}
-                  src={user?.avatarUrl?.trim() ?? '/avatar-fallback.svg'}
+                  src={user?.avatarUrl?.trim() || '/avatar-fallback.svg'}
                   alt="User Avatar"
                   width={32}
                   height={32}
@@ -93,11 +99,11 @@ return (
               <span className={css.divider} aria-hidden="true"></span>
               <button
                 type="button"
-                className={`link ${css.logout_button}`}
+                className={`${css.logout_button}`}
                 aria-label='Logout'
                 onClick={() => setIsLogoutModalOpen(true)}
               >
-                <svg width="24" height="24" aria-hidden="true">
+                <svg aria-hidden="true">
                   <use href='/icons.svg#logout' />
                 </svg>
               </button>
@@ -116,12 +122,22 @@ return (
         </>
       ) : (
         <div className={`${css.buttons_wrapper} ${isOpen ? css.buttons_wrapper_hidden : ''}`}>
-          <Link className={`button-secondary-small ${css.button}`} href="/auth/login">
-            Вхід
-          </Link>
-          <Link className={`button-primary-small ${css.button}`} href="/auth/register">
-            Реєстрація
-          </Link>
+            <Button 
+              className={css.button}
+              buttonStyle='secondary'
+              buttonSize='small'
+              href='/auth/login'
+            >
+              Вхід
+            </Button>
+            <Button 
+              className={css.button}
+              buttonStyle='primary'
+              buttonSize='small'
+              href='/auth/register'
+            >
+              Реєстрація
+            </Button>
         </div>
       )}
     </div>
