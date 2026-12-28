@@ -1,116 +1,132 @@
-.section {
-  padding-block: 32px 48px;
-  background-color: var(--color-scheme-2-background);
+.section_join {
+  padding-top: 32px;
+  padding-bottom: 48px;
 }
 
 .banner {
-  position: relative;
-  isolation: isolate;
   display: flex;
+  flex-direction: row;
+  justify-content: center;
   align-items: center;
-  min-height: 418px;
-  padding: 24px 16px;
-  overflow: hidden;
+  gap: 0;
+  height: 418px;
+  width: 100%;
+  border: 1px solid var(--color-scheme-1-border);
   border-radius: 24px;
+  padding: 64px 16px;
   color: var(--color-white);
-  background-color: var(--color-neutral-darker);
-}
 
-.banner::before,
-.banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  background-position: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url(/images/join-mobile.jpg);
 
-.banner::before {
-  inset: -9px -45px -20px 0;
-  background: url('/images/join-background.webp') center / cover no-repeat;
-}
-
-.banner::after {
-  border: 1px solid var(--color-scheme-2-border);
-  border-radius: inherit;
-  background: rgba(0, 0, 0, 0.55);
+  @media screen and (min-resolution: 192dpi) {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+      url(/images/join-mobile@2x.jpg);
+  }
 }
 
 .content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 32px;
   width: 100%;
-  overflow-wrap: anywhere;
+}
+
+.title_wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 24px;  
+  width: 100%
 }
 
 .title {
-  font-size: 26px;
   font-weight: 700;
+  font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  color: var(--color-white);
+  text-align: left;
+  width: 100%;
 }
 
 .description {
-  margin-block: 24px 32px;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
+  color: var(--color-white);
+  text-align: left;
+  width: 100%;
 }
 
-.banner .cta {
+.button {
   width: 100%;
-  height: auto;
-  min-height: 48px;
-  font-size: 16px;
-  text-wrap: wrap;
-  text-align: center;
 }
 
 @media screen and (min-width: 768px) {
-  .section {
-    padding-block: 32px;
+  .section_join {
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 
   .banner {
-    min-height: 346px;
-  }
+    justify-content: flex-start;
+    height: 436px;
+    padding-left: 16px;
+    background-position: left center;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+      url(/images/join-tablet.jpg);
 
-  .banner::before {
-    inset: -9px -93px -5px 0;
+    @media screen and (min-resolution: 192dpi) {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url(/images/join-tablet@2x.jpg);
+    }
   }
 
   .content {
-    max-width: 558px;
+    width: 558px;
   }
 
   .title {
     font-size: 32px;
   }
 
-  .banner .cta {
-    width: fit-content;
+  .button {
+    width: 180px;
   }
 }
 
 @media screen and (min-width: 1440px) {
-  .section {
-    padding-block: 48px;
+  .section_join {
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 
   .banner {
-    min-height: 436px;
-    padding-inline: 64px;
-  }
+    padding-left: 64px;
+    background-position: right center;
 
-  .banner::before {
-    inset: 0;
-  }
-
-  .banner::after {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(28, 13, 43, 0.75) 0%,
-        rgba(28, 13, 43, 0.35) 55%,
-        rgba(28, 13, 43, 0.05) 100%
-      ),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.39));
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.39)),
+      linear-gradient(90deg, rgba(28, 13, 43, 0.75) 0%, rgba(28, 13, 43, 0.35) 55%, rgba(28, 13, 43, 0.05) 100%),
+      url(/images/join-desktop.jpg);
+    
+    @media screen and (min-resolution: 192dpi) {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.39)),
+        linear-gradient(90deg, rgba(28, 13, 43, 0.75) 0%, rgba(28, 13, 43, 0.35) 55%, rgba(28, 13, 43, 0.05) 100%),
+        url(/images/join-desktop@2x.jpg);
+    }
   }
 
   .content {
@@ -125,7 +141,7 @@
     font-size: 20px;
   }
 
-  .banner .cta {
-    font-size: 18px;
+  .button {
+    width: 199px;
   }
 }

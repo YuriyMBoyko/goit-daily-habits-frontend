@@ -1,4 +1,4 @@
-import Section from "@/components/layout/Section/Section";
+import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import css from './About.module.css';
 
