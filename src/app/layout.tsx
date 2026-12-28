@@ -10,6 +10,7 @@ import Header from '@/components/layout/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import MobileMenu from '@/components/layout/MobileMenu/MobileMenu';
 //import { getCurrentUser } from '@/lib/api/serverApi/users';
+import QueryProvider from '@/components/providers/QueryProvider';
 
 export const metadata: Metadata = {
   title: `${SITE_LOGO_STR}`,
@@ -37,6 +38,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html lang='uk' className={`${inter.variable} ${manrope.variable}`}>
       <body>
         {/* <AuthProvider initialUser={user}> */}
+        <QueryProvider>
         <AuthProvider>
           <MobileMenuProvider>
             <Header />
@@ -49,6 +51,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             <MobileMenu />
           </MobileMenuProvider>
         </AuthProvider>
+        </QueryProvider>
         <Toaster
           position='top-right'
           toastOptions={{
