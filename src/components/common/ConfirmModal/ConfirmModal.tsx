@@ -4,6 +4,7 @@ import { useEffect, useCallback, /*useRef,*/ useId, useSyncExternalStore } from 
 import type { MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './ConfirmModal.module.css';
+import Button from '@/components/ui/Button/Button';
 
 type ConfirmModalProps = {
   title: string;
@@ -108,15 +109,25 @@ export default function ConfirmModal({
         </div>
 
         <div className={styles.buttons}>
-          <button
-            type="button"
-            className={`button-secondary ${styles.button}`}
+          <Button
+            buttonStyle='secondary'
             onClick={handleCancel}
+            className={styles.button}
             disabled={isLoading}
           >
             {cancelButtonText}
-          </button>
-          <button
+          </Button>
+
+          <Button 
+            buttonStyle='primary'
+            onClick={onConfirm}
+            className={styles.button}
+            disabled={isLoading}
+            aria-busy={isLoading}
+          >
+            {isLoading ? (<span className={styles.loader} aria-label="Завантаження" />) : (confirmButtonText)}
+          </Button>
+          {/* <button
             // ref={confirmButtonRef}
             type="button"
             className={`button-primary ${styles.button}`}
@@ -129,7 +140,7 @@ export default function ConfirmModal({
             ) : (
               confirmButtonText
             )}
-          </button>
+          </button> */}
         </div>
       </div>
     </div>,
