@@ -45,9 +45,9 @@ export default function RegistrationForm() {
       if (user) {
         setUser(user);
         toast.success('Ви успішно зареєструвались!');
-        helpers.resetForm();
+        router.replace('/profile');
         router.refresh();
-        router.push('/profile');
+//        helpers.resetForm();
         return;
       }
 

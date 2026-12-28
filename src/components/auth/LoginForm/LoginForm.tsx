@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { isAxiosError, AxiosError } from 'axios';
-import { Formik, Form, FormikHelpers } from 'formik';
+import { Formik, Form/*, FormikHelpers*/ } from 'formik';
 import * as Yup from 'yup';
 import toast from 'react-hot-toast';
 import AuthTitle from '../AuthTitle/AuthTitle';
@@ -63,7 +63,7 @@ export default function LoginForm() {
 */
   const handleSubmit = async (
     values: LoginPayload,
-    helpers: FormikHelpers<LoginPayload>,
+//    helpers: FormikHelpers<LoginPayload>,
   ) => {
     try {
 
@@ -72,9 +72,9 @@ export default function LoginForm() {
       if (user) {
         setUser(user);
         toast.success('Вхід виконано успішно!');
-        helpers.resetForm();
+        router.replace('/profile');
         router.refresh();
-        router.push('/profile');
+//        helpers.resetForm();
         return;
       }
 

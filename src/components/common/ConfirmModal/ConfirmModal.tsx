@@ -1,17 +1,17 @@
 'use client';
 
-import { useEffect, useId, useSyncExternalStore } from 'react';
+import { useEffect, useCallback, /*useRef,*/ useId, useSyncExternalStore } from 'react';
 import type { MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './ConfirmModal.module.css';
 
 type ConfirmModalProps = {
   title: string;
-  description?: string;
+  subtitle?: string;
   confirmButtonText: string;
   cancelButtonText: string;
   onConfirm: () => void;
-  onCancel: () => void;
+  onCancel?: () => void;
   isLoading?: boolean;
 };
 
@@ -21,7 +21,7 @@ function subscribe() {
 
 export default function ConfirmModal({
   title,
-  description,
+  subtitle='',
   confirmButtonText,
   cancelButtonText,
   onConfirm,
@@ -34,28 +34,44 @@ export default function ConfirmModal({
     () => true,
     () => false
   );
+//  const confirmButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleCancel = useCallback(() => {
+    onCancel?.();
+  }, [onCancel]);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentElementOverflow = document.documentElement.style.overflow;
+
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+//    confirmButtonRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        onCancel();
+        handleCancel();
       }
+/*
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        onConfirm();
+      }
+*/
     }
 
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentElementOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onCancel]);
+  }, [handleCancel, onConfirm]);
 
   function handleBackdropClick(event: MouseEvent<HTMLDivElement>) {
     if (event.target === event.currentTarget) {
-      onCancel();
+      handleCancel();
     }
   }
 
@@ -74,43 +90,36 @@ export default function ConfirmModal({
         <button
           type="button"
           className={styles.close_button}
-          onClick={onCancel}
+          onClick={handleCancel}
           aria-label="Закрити"
         >
-          <svg
-            className={styles.close_icon}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
+          <svg className={styles.close_icon} width="24" height="24" aria-hidden="true">
+            <use href={'/icons.svg#close'} />
           </svg>
         </button>
 
-        <div className={styles.text_block}>
+        <div className={styles.title_wrapper}>
           <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
-          {description && (
-            <p className={styles.description}>{description}</p>
+          {subtitle && (
+            <p className={styles.subtitle}>{subtitle}</p>
           )}
         </div>
 
         <div className={styles.buttons}>
           <button
             type="button"
-            className={`${styles.button} ${styles.button_cancel}`}
-            onClick={onCancel}
+            className={`button-secondary ${styles.button}`}
+            onClick={handleCancel}
             disabled={isLoading}
           >
             {cancelButtonText}
           </button>
           <button
+            // ref={confirmButtonRef}
             type="button"
-            className={`${styles.button} ${styles.button_confirm}`}
+            className={`button-primary ${styles.button}`}
             onClick={onConfirm}
             disabled={isLoading}
             aria-busy={isLoading}
