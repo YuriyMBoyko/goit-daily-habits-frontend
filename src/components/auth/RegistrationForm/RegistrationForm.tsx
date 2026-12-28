@@ -1,16 +1,16 @@
 'use client';
 
+import AuthTitle from '../AuthTitle/AuthTitle';
+import FormInput from '@/components/ui/FormInput/FormInput';
 import { RegisterPayload, registerUser } from '@/lib/api/auth';
 import { useAuthStore } from '@/lib/store/authStore';
 import { useRouter } from 'next/navigation';
 import * as Yup from 'yup';
 import css from './RegistrationForm.module.css';
-import { Formik, Form, Field, ErrorMessage, FormikHelpers } from 'formik';
+import { Formik, Form, FormikHelpers } from 'formik';
 import toast from 'react-hot-toast';
 import { isAxiosError, AxiosError } from 'axios';
 import Link from 'next/link';
-
-const initialValues: RegisterPayload = { name: '', email: '', password: '' };
 
 const schema = Yup.object({
   name: Yup.string()
@@ -33,6 +33,8 @@ export default function RegistrationForm() {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
 
+  const initialValues: RegisterPayload = { name: '', email: '', password: '' };
+
   const handleSubmit = async (
     values: RegisterPayload,
     helpers: FormikHelpers<RegisterPayload>,
@@ -43,9 +45,9 @@ export default function RegistrationForm() {
       if (user) {
         setUser(user);
         toast.success('Ви успішно зареєструвались!');
-        helpers.resetForm();
+        router.replace('/profile');
         router.refresh();
-        router.push('/profile');
+//        helpers.resetForm();
         return;
       }
 
@@ -53,6 +55,11 @@ export default function RegistrationForm() {
     } catch (error) {
       const apiError = error as AxiosError;
       const status = apiError?.response?.status;
+
+      toast.error(
+        (isAxiosError(error) && error.response?.data?.message) ||
+          "Помилка реєстрації",
+      );
 
       if (status === 400) {
         toast.error('Помилка реєстрації: перевірте правильність введених даних');
@@ -63,21 +70,15 @@ export default function RegistrationForm() {
       } else {
         toast.error('Помилка сервера: спробуйте зареєструватись пізніше');
       }
-
-
-      // toast.error(
-      //   (isAxiosError(error) && error.response?.data?.message) ||
-      //     "Помилка реєстрації",
-      // );
     }
   };
 
   return (
-    <section className={css.section}>
-      <div className={css.title}>
-        <h2 className={css.title_header}>Реєстрація</h2>
-        <p className={css.title_text}>Покращуємо своє життя разом!</p>
-      </div>
+    <>
+      <AuthTitle 
+        title="Реєстрація"
+        subtitle="Покращуємо своє життя разом!"
+      />
 
       <Formik
         initialValues={initialValues}
@@ -87,7 +88,8 @@ export default function RegistrationForm() {
         {/* {({ isSubmitting, values, errors, touched, isValid, dirty }) => ( */}
         {({ isSubmitting, isValid, dirty }) => (
           <Form className={css.form} noValidate>
-            <div className="form-input-wrapper">
+            <FormInput id="name" fieldName="name" name="name" label="Ім'я та Прізвище*" placeholder="Ваше ім'я та прізвище" />
+            {/* <div className="form-input-wrapper">
               <label className="form-label" htmlFor="name">Ім’я та Прізвище*</label>
               <Field
                 id="name"
@@ -100,9 +102,10 @@ export default function RegistrationForm() {
                 component="span"
                 className="form-input-error"
               />
-            </div>
+            </div> */}
 
-            <div className="form-input-wrapper">
+            <FormInput id="email" fieldName="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
+            {/* <div className="form-input-wrapper">
               <label className="form-label" htmlFor="email">Пошта*</label>
               <Field
                 id="email"
@@ -116,9 +119,10 @@ export default function RegistrationForm() {
                 component="span"
                 className="form-input-error"
               />
-            </div>
+            </div> */}
 
-            <div className="form-input-wrapper">
+            <FormInput id="password" fieldName="password" name="password" label="Пароль*" placeholder="********" type="password" />
+            {/* <div className="form-input-wrapper">
               <label className="form-label" htmlFor="password">Пароль*</label>
               <Field
                 id="password"
@@ -132,7 +136,7 @@ export default function RegistrationForm() {
                 component="span"
                 className="form-input-error"
               />
-            </div>
+            </div> */}
 
     {/* <pre>{JSON.stringify({ values, errors, touched }, null, 2)}</pre> */}
 
@@ -161,6 +165,6 @@ export default function RegistrationForm() {
           </Form>
         )}
       </Formik>
-    </section>
+    </>
   );
 }
