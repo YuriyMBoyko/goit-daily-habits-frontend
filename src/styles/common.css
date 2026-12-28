@@ -20,7 +20,10 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-
+/*
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+*/
   &:hover,
   &:focus {
     color: var(--color-scheme-2-text);
@@ -34,6 +37,7 @@
 
   &:disabled {
     opacity: 0.3;
+    cursor: not-allowed;
   }
 }
 
@@ -65,17 +69,12 @@
   height: 24px;
   fill: var(--color-white);
 
-  &:hover,
-  &:focus,
+  &:not(:disabled):hover,
+  &:not(:disabled):focus,
   &:active {
     fill: var(--color-scheme-2-text);
   }
 }
-
-
-
-
-
 
 .button-secondary,
 .button-secondary-small,
@@ -99,7 +98,10 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-
+/*
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+*/
   &:hover,
   &:focus {
     border: 1px solid var(--opacity-transparent);
@@ -116,6 +118,7 @@
   &:disabled {
     border: 1px solid var(--opacity-transparent);
     opacity: 0.3;
+    cursor: not-allowed;
   }
 }
 
@@ -127,10 +130,17 @@
 .button-secondary-small {
   padding: 4px 10px;
   height: 35px;
-
-  &:focus,
+/*
+  &:not(:disabled):hover,
+  &:not(:disabled):focus,
+*/
   &:hover,
+  &:focus,
   &:active,
+  &:disabled {
+    border: 1px solid var(--opacity-neutral-darkest-5);    
+  }
+
   &:disabled {
     border: 1px solid var(--opacity-neutral-darkest-5);    
   }
@@ -154,8 +164,8 @@
   height: 24px;
   fill: var(--color-scheme-2-text);
 
-  &:hover,
-  &:focus,
+  &:not(:disabled):hover,
+  &:not(:disabled):focus, 
   &:active {
     fill: var(--color-white);
   }
@@ -168,6 +178,7 @@
   justify-content: center;
   flex-direction: row;
   gap: 8px;
+  border: 1px solid transparent;
   border-radius: 8px;
   padding: 0 8px;
   height: 27px;
@@ -176,7 +187,11 @@
   font-size: 18px;
   line-height: 1.5;
   color: var(--color-neutral-darkest);
-
+  background-color: transparent;
+/*
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+*/
   &:hover,
   &:focus {
     border: 1px solid var(--color-scheme-1-text);
@@ -189,6 +204,7 @@
 
   &:disabled {
     opacity: 0.3;
+    cursor: not-allowed;
   }
 }
 
@@ -202,4 +218,121 @@
   width: 24px;
   height: 24px;
   fill: var(--color-scheme-2-text);
+}
+
+.form-input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.form-label {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-scheme-1-text);
+}
+
+@media (min-width: 1440px) {
+  .form-label {
+    font-size: 18px;
+  }
+}
+
+.form-input,
+.form-textarea {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  border: 1px solid var(--opacity-neutral-darkest-15);
+  border-radius: 8px;
+  width: 100%;
+  background: var(--opacity-transparent);
+  outline: none;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-scheme-1-text);
+}
+
+@media (min-width: 1440px) {
+  .form-input,
+  .form-textarea {
+    font-size: 16px;
+  }
+}
+
+.form-input {
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  height: 43px;
+  min-height: 43px;
+}
+
+.form-textarea {
+  align-items: flex-start;
+  gap: 0;
+  padding: 12px;
+  min-height: 180px;
+  resize: none;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--opacity-neutral-darkest-60);
+}
+
+.form-input:not(:disabled):focus,
+.form-textarea:not(:disabled):focus {
+  border: 1px solid var(--color-scheme-1-accent);
+}
+
+.form-input:focus::placeholder,
+.form-textarea:focus::placeholder {
+  opacity: 0;
+}
+
+.form-input:not(:placeholder-shown),
+.form-textarea:not(:placeholder-shown) {
+  color: var(--color-scheme-1-text);
+}
+
+.form-input.is-invalid,
+.form-textarea.is-invalid,
+.form-input-wrapper:has(.form-input-error) .form-input,
+.form-input-wrapper:has(.form-input-error) .form-textarea {
+  color: var(--color-red);
+  border: 1px solid var(--color-red);
+}
+
+.form-input-error,
+.form-textarea-error {
+  display: none;
+  position: absolute;
+  top: 100%; /*calc(100% + 0px);*/
+  left: 0;
+  right: 0;
+  height: 18px;
+  width: 100%;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-red);
+}
+
+.form-input.is-invalid + .form-input-error, 
+.form-textarea.is-invalid + .form-textarea-error,
+.form-input-wrapper:has(.form-input-error) .form-input-error {
+  display: block;
 }
