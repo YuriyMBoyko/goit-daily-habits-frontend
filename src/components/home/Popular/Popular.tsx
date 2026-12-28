@@ -1,10 +1,12 @@
+import Section from "@/components/layout/Section/Section";
 import Container from "@/components/layout/Container/Container";
 import css from "./Popular.module.css";
-import Link from 'next/link'; 
+import Button from "@/components/ui/Button/Button"; 
 
 type PopularProps = {
     title?: string;
-}; 
+}
+
 //замінити на статті з бекенду, коли буде готовий запит
 const articles = [
     { _id: '1', title: 'Як сформувати звичку ранкового підйому'},
@@ -14,16 +16,18 @@ const articles = [
 ]
 
 
-export default function Popular({ title ='Популярні статті'}:PopularProps) {
-    return <Container className={css.popular}>
-        <h2 className={css.title}>{title}</h2>
-        <ul className= {css.list}>
-            {articles.map(article => (
-                <li key={article._id} className={css.item}>
-                    {/*замінити на <ArticlesCard article={article} /> після мерджа A23 */ }
-                {article.title}
-                </li>))}  
-        </ul>
-        <Link href={'/articles'} className={`button-primary ${css.button}`}>Переглянути всі </Link>
-    </Container>;
+export default function Popular({title = "Популярні статті"}:PopularProps) {
+    return <Section className={css.popular} id="popular">
+        <Container>
+            <h2 className={css.title}>{title}</h2>
+            <ul className={css.list}>
+                {articles.map(article => (
+                    <li key={article._id} className={css.item}>
+                        {/*замінити на <ArticlesCard article={article} /> після мерджа A23 */}
+                        {article.title}
+                    </li>))}
+            </ul>
+            <Button href={'/articles'} className={css.button}>Переглянути всі </Button>
+        </Container>
+    </Section>;
 }

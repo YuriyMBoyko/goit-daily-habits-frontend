@@ -1,6 +1,5 @@
 .popular {
-padding-top: 64px;
-padding-bottom: 64px;
+padding: 64px 0
 }
 
 .title {
@@ -50,8 +49,7 @@ width: 100%;
 @media screen and (min-width: 1440px) {
 
     .popular{
-        padding-top: 72px;
-        padding-bottom: 72px;
+    padding: 72px 0;
     }
 
     .title{
