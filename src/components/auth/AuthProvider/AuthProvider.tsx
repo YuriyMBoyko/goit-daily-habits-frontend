@@ -1,19 +1,19 @@
 'use client';
 
 import { useEffect } from 'react';
+import { User } from '@/types/user';
 import { useAuthStore } from '@/lib/store/authStore';
 import { getCurrentUser } from '@/lib/api/users';
 import { refreshUserSession } from '@/lib/api/auth';
 
 interface AuthProviderProps {
   children: React.ReactNode;
+//  initialUser: User | null;
 }
 
-export default function AuthProvider({ children }: AuthProviderProps) {
+export default function AuthProvider({ children/*, initialUser*/ }: AuthProviderProps) {
   const setUser = useAuthStore((state) => state.setUser);
-  const clearAuth = useAuthStore(
-    (state) => state.clearAuth
-  );
+  const clearAuth = useAuthStore((state) => state.clearAuth);
 
   useEffect(() => {
     const checkAuth = async () => {
