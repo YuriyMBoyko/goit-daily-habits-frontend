@@ -7,8 +7,8 @@
   overflow-wrap: anywhere;
 }
 
-.header,
-.content,
+.detail .header,
+.detail .content,
 .info,
 .card {
   display: flex;
@@ -21,7 +21,8 @@
   padding-block: 32px;
 }
 
-.header {
+.detail .header {
+  align-items: stretch;
   gap: 32px;
 }
 
@@ -55,7 +56,7 @@
   object-fit: cover;
 }
 
-.content {
+.detail .content {
   gap: 24px;
   align-items: flex-start;
 }
@@ -122,13 +123,13 @@
     font-size: 18px;
   }
 
-  .header,
-  .content {
+  .detail .header,
+  .detail .content {
     flex-direction: row;
     padding-block: 48px;
   }
 
-  .header {
+  .detail .header {
     align-items: center;
   }
 

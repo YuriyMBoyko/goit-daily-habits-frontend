@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Toaster } from 'react-hot-toast';
 import Container from '@/components/layout/Container/Container';
+import Button from '@/components/ui/Button/Button';
 import type { Article } from '@/types/article';
 import { useArticleSave } from './useArticleSave';
 import css from './ArticleDetail.module.css';
@@ -67,9 +68,9 @@ export default function ArticleDetail({ article, onGuestSave }: ArticleDetailPro
         <aside className={css.card}>
           <h2 className={css.heading}>Збережіть собі статтю</h2>
           <p>Вона буде доступна у вашому профілі у розділі збережене</p>
-          <button
-            type="button"
-            className={`button-primary ${css.button}`}
+          <Button
+            buttonType="button"
+            className={css.button}
             disabled={pending}
             aria-busy={pending}
             aria-pressed={verify ? undefined : saved}
@@ -81,7 +82,7 @@ export default function ArticleDetail({ article, onGuestSave }: ArticleDetailPro
               : verify
                 ? 'Перевірити стан'
                 : saved ? 'Збережено' : 'Зберегти'}
-          </button>
+          </Button>
         </aside>
       </Container>
       <Toaster toasterId={toasterId} />
