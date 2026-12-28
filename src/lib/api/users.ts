@@ -26,8 +26,10 @@ export const getCurrentUserArticles = async (
   return response.data;
 };
 
-export const getSavedArticles = async () => {
-  const response = await nextServer.get('/users/me/saved-articles');
+export const getSavedArticles = async (
+  params?: Record<string, string | number>,
+) => {
+  const response = await nextServer.get('/users/me/saved-articles', { params });
   return response.data;
 };
 
