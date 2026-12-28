@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button/Button";
 
 type PopularProps = {
     title?: string;
+    isArticlePage?: boolean;
 }
 
 //замінити на статті з бекенду, коли буде готовий запит
@@ -16,11 +17,14 @@ const articles = [
 ]
 
 
-export default function Popular({title = "Популярні статті"}:PopularProps) {
+export default function Popular({
+    title = "Популярні статті",
+    isArticlePage = false, 
+}: PopularProps) {
     return <Section className={css.popular} id="popular">
         <Container>
             <h2 className={css.title}>{title}</h2>
-            <ul className={css.list}>
+            <ul className={`${ css.list } ${isArticlePage ? css.articleList : ''}`}>
                 {articles.map(article => (
                     <li key={article._id} className={css.item}>
                         {/*замінити на <ArticlesCard article={article} /> після мерджа A23 */}

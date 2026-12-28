@@ -10,7 +10,7 @@ const ArticlePage = async ({ params }: ArticleProps) => {
 
     return <>
         <Container>{articleId}</Container>
-        <Popular title='Популярні історії'/>
+        <Popular title='Популярні історії' isArticlePage/>
     
     </>
     
