@@ -1,23 +1,28 @@
-.section {
-  align-items: stretch;
-  padding-top: 64px;
-  padding-bottom: 64px;
+.section_about {
+  padding-top: 112px;
+  padding-bottom: 112px;
 }
 
-.layout {
+.container_about {
   display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
+  gap: 32px;
 }
 
 .title {
-  font-family: var(--second-family);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 16px;
   font-weight: 700;
   font-size: 28px;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: var(--color-neutral-darkest);
+  color: var(--color-scheme-1-text);
+  text-align: left;
 }
 
 .content {
@@ -27,17 +32,18 @@
 }
 
 .intro {
-  font-family: var(--font-family);
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--color-neutral-darkest);
+  color: var(--color-scheme-1-text);
+  text-align: left;
 }
 
 .benefitsList {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 0;
 }
 
 .benefitItem {
@@ -48,84 +54,66 @@
 }
 
 .benefitIcon {
-  width: 40px;
-  height: 40px;
-  color: var(--color-neutral-darkest);
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
+  fill: var(--color-scheme-1-text);
 }
 
 .benefitTitle {
-  font-family: var(--second-family);
   font-weight: 700;
-  font-size: 20px;
-  line-height: 1.3;
+  font-size: 18px;
+  line-height: 1.4;
   letter-spacing: -0.01em;
-  color: var(--color-neutral-darkest);
+  text-align: left;
+  color: var(--color-scheme-1-text);
 }
 
 .benefitDescription {
-  font-family: var(--font-family);
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--color-neutral-darkest);
+  text-align: left;
+  color: var(--color-scheme-1-text);
 }
 
 @media screen and (min-width: 768px) {
-  .section {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .layout {
-    gap: 32px;
-  }
-
   .title {
-    font-size: 36px;
+    font-size: 44px;
   }
 
   .benefitsList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    flex-direction: row;
   }
 
-  .benefitIcon {
-    width: 48px;
-    height: 48px;
-  }
-
-  .benefitTitle {
-    font-size: 24px;
+  .benefitItem {
+    flex-basis: calc((100% - 24px) / 2);
   }
 }
 
 @media screen and (min-width: 1440px) {
-  .section {
-    padding-top: 72px;
-    padding-bottom: 72px;
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 48px;
+  .container_about {
+    flex-direction: row;
   }
 
   .title {
-    font-size: 48px;
-  }
-
-  .intro {
-    font-size: 18px;
+    font-size: 52px;
+    flex-basis: calc((100% - 32px) / 2);
   }
 
   .content {
-    gap: 40px;
+    flex-basis: calc((100% - 32px) / 2);
   }
 
-  .benefitsList {
-    gap: 32px;
+  .intro {
+    font-size: 20px;
+  }
+
+  .benefitTitle {
+    font-size: 26px;
+  }
+
+  .benefitDescription {
+    font-size: 18px;
   }
 }

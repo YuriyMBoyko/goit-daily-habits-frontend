@@ -1,3 +1,4 @@
+import Section from "@/components/layout/Section/Section";
 import Container from '@/components/layout/Container/Container';
 import css from './About.module.css';
 
@@ -27,8 +28,8 @@ const BENEFITS: BenefitItem[] = [
 
 export default function About() {
   return (
-    <Container className={css.section} id="about">
-      <div className={css.layout}>
+    <Section className={css.section_about} id='about'>
+      <Container className={css.container_about}>
         <h2 className={css.title}>Чому варто читати “Щоденці”?</h2>
 
         <div className={css.content}>
@@ -41,12 +42,7 @@ export default function About() {
           <ul className={css.benefitsList}>
             {BENEFITS.map((item) => (
               <li key={item.id} className={css.benefitItem}>
-                <svg
-                  className={css.benefitIcon}
-                  width={48}
-                  height={48}
-                  aria-hidden="true"
-                >
+                <svg className={css.benefitIcon} aria-hidden="true">
                   <use href={`/icons.svg#${item.icon}`} />
                 </svg>
 
@@ -56,7 +52,7 @@ export default function About() {
             ))}
           </ul>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </Section>
   );
 }
