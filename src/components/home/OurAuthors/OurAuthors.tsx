@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Section from "@/components/layout/Section/Section";
 import Container from "@/components/layout/Container/Container";
-import Section from '@/components/layout/Section/Section';
-import Container from '@/components/layout/Container/Container';
 import { getAllUsers } from "@/lib/api/users";
 import { User } from "@/types/user";
 import css from "./OurAuthors.module.css";
@@ -37,7 +35,7 @@ export default function OurAuthors() {
   return (
     <Section className={css.section_our_authors} id="authors">
       <Container className={css.container_our_authors}>
-        <h2 className={css.title}>Наші Щоденці</h2>
+        <h2 className={css.title}>РќР°С€С– Р©РѕРґРµРЅС†С–</h2>
 
         <ul className={css.list}>
           {authors.map((author) => (
@@ -59,7 +57,7 @@ export default function OurAuthors() {
               <h3 className={css.name}>{author.name}</h3>
 
               <Link href={`/authors/${author._id}`} className={css.profileBtn}>
-                Переглянути профіль
+                РџРµСЂРµРіР»СЏРЅСѓС‚Рё РїСЂРѕС„С–Р»СЊ
               </Link>
             </li>
           ))}
@@ -67,12 +65,10 @@ export default function OurAuthors() {
 
         <div className={css.bottomAction}>
           <Link href="/authors" className={`button-primary ${css.allBtn}`}>
-            Переглянути всіх
+            РџРµСЂРµРіР»СЏРЅСѓС‚Рё РІСЃС–С…
           </Link>
         </div>
       </Container>
-    <Section className={css.section_our_authors} id='authors'>
-      <Container className={css.container_our_authors}>Our Authors</Container>
     </Section>
   );
 }

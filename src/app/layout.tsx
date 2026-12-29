@@ -10,8 +10,7 @@ import Header from '@/components/layout/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import MobileMenu from '@/components/layout/MobileMenu/MobileMenu';
 //import { getCurrentUser } from '@/lib/api/serverApi/users';
-import AuthorCard from '@/components/AuthorCard/AuthorCard';
-import CurrentUserCard from '@/components/AuthorCard/CurrentUserCard';
+import CurrentUserCard from '@/components/common/AuthorCard/CurrentUserCard';
 
 export const metadata: Metadata = {
   title: `${SITE_LOGO_STR}`,
