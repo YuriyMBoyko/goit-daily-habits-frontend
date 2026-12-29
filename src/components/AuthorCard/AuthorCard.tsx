@@ -1,39 +1,40 @@
-import Link from 'next/link';
+import Avatar from '@/components/ui/Avatar/Avatar';
+import Button from '@/components/ui/Button/Button';
 import type { User } from '@/types/user';
-import css from './AuthorCard.module.css';
+import styles from './AuthorCard.module.css';
 
 export interface AuthorCardProps {
   author: Pick<User, '_id' | 'name' | 'avatarUrl' | 'articlesAmount'>;
+  className?: string;
 }
 
-export function AuthorCard({ author }: AuthorCardProps) {
+export default function AuthorCard({ author, className }: AuthorCardProps) {
   const profileHref = `/authors/${encodeURIComponent(author._id)}`;
 
   return (
-    <article className={css.card}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className={css.avatar}
-        src={author.avatarUrl}
-        alt={`Аватар користувача ${author.name}`}
-      />
+    <div className={className}>
+      <div className={styles.card}>
+        <Avatar
+          className={styles.avatar}
+          src={author?.avatarUrl?.trim() || '/placeholder_image.webp'}
+          alt={`Аватар користувача ${author.name}`}
+          width={178}
+          height={178}
+        />
 
-      <div className={css.info}>
-        <h3 className={css.name}>{author.name}</h3>
-        <p className={css.articlesCount}>
-          Кількість статей: {author.articlesAmount}
-        </p>
+        <div className={styles.content}>
+          <h3 className={styles.author_name}>{author.name}</h3>
+
+          <Button
+            buttonStyle='secondary'
+            className={styles.profile_link}
+            href={profileHref}
+            aria-label={`Переглянути профіль користувача ${author.name}`}
+          >
+            Переглянути профіль
+          </Button>
+        </div>
       </div>
-
-      <Link
-        className={css.profileLink}
-        href={profileHref}
-        aria-label={`Переглянути профіль користувача ${author.name}`}
-      >
-        Переглянути профіль
-      </Link>
-    </article>
+    </div>
   );
 }
-
-export default AuthorCard;
