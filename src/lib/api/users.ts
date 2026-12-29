@@ -41,9 +41,18 @@ export const removeSavedArticle = async (articleId: string) => {
   return response.data;
 };
 
-export const getUserProfile = async (userId: string) => {
-  const response = await nextServer.get(`/users/${userId}`);
-  return response.data;
+export const getUserProfile = async (userId: string): Promise<User> => {
+  const response = await nextServer.get<unknown>(`/users/${userId}`);
+
+  if (
+    typeof response.data === 'object' &&
+    response.data !== null &&
+    'user' in response.data
+  ) {
+    return (response.data as { user: User }).user;
+  }
+
+  return response.data as User;
 };
 
 export const getAllUsers = async (

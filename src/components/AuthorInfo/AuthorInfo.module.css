@@ -1,0 +1,49 @@
+.author_info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  overflow-wrap: anywhere;
+  font-family: var(--second-family);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--color-scheme-2-text);
+}
+
+.articles_amount {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-neutral-dark);
+}
+
+@media screen and (min-width: 768px) {
+  .author_info {
+    gap: 24px;
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  .name {
+    font-size: 32px;
+  }
+}
