@@ -1,9 +1,10 @@
+import { ReactNode } from 'react';
 import styles from './PageTitle.module.css';
 
 interface PageTitleProps {
-  title: string;
+  children: ReactNode;
 }
 
-export default function PageTitle({ title }: PageTitleProps) {
-  return <h1 className={styles.page_title}>{title}</h1>;
+export default function PageTitle({ children }: PageTitleProps) {
+  return <h1 className={styles.page_title}>{children}</h1>;
 }

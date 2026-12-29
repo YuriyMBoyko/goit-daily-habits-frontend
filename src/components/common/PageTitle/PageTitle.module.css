@@ -1,11 +1,11 @@
 .page_title {
-  margin: 0;
-  font-size: 32px;
+  display: flex;
   font-weight: 700;
+  font-size: 32px;
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-align: center;
-  color: var(--color-neutral-darkest);
+  color: var(--color-scheme-2-text);
 }
 
 @media (min-width: 768px) {
