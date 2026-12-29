@@ -1,6 +1,6 @@
 'use client';
 
-//import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { isAxiosError, AxiosError } from 'axios';
@@ -12,6 +12,7 @@ import FormInput from '@/components/ui/FormInput/FormInput';
 import { useAuthStore } from '@/lib/store/authStore';
 import { LoginPayload, loginUser } from '@/lib/api/auth';
 import styles from './LoginForm.module.css';
+import Button from '@/components/ui/Button/Button';
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -19,15 +20,18 @@ const validationSchema = Yup.object({
     .email("Будь ласка, введіть дійсну поштову адресу")
 //    .max(64, "Пошта не може бути довшою за 64 символи")
     .required("Будь ласка, введіть пошту"),
-  password: Yup.string()
-//    .min(8, "Пароль має містити мінімум 8 символів")
-    .required("Будь ласка, введіть пароль"),
+  password: Yup.string(),
 });
 
 export default function LoginForm() {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
 //  const [isLoading, setIsLoading] = useState(false);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    emailInputRef.current?.focus();
+  }, []);
   
   const initialValues: LoginPayload = { email: '', password: '' };
 /*
@@ -110,77 +114,30 @@ export default function LoginForm() {
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        {/* {({ isSubmitting, values, errors, touched, isValid, dirty }) => ( */}
         {({ isSubmitting, isValid, dirty }) => (
         <Form className={styles.form} noValidate>
-          <FormInput id="email" fieldName="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
-          {/* <div className={styles.field}>
-            <label htmlFor="email" className={styles.label}>
-              Пошта*
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="hello@podorozhnyky.ua"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-              disabled={isLoading}
-              className={`${styles.input} ${
-                formik.errors.email ? styles.inputError : ""
-              }`}
-            />
-            {formik.errors.email && (
-              <p className={styles.errorText}>{formik.errors.email}</p>
-            )}
-          </div> */}
+          <FormInput ref={emailInputRef} id="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
 
-          <FormInput id="password" fieldName="password" name="password" label="Пароль*" placeholder="********" type="password" />
-          {/* <div className={styles.field}>
-            <label htmlFor="password" className={styles.label}>
-              Пароль*
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="********"
-              value={formik.values.password}
-              onChange={formik.handleChange}
-              disabled={isLoading}
-              className={`${styles.input} ${
-                formik.errors.password ? styles.inputError : ""
-              }`}
-            />
-            {formik.errors.password && (
-              <p className={styles.errorText}>{formik.errors.password}</p>
-            )}
-          </div> */}
+          <FormInput id="password" name="password" label="Пароль*" placeholder="********" type="password" />
 
-          <button
-            type="submit"
-            disabled={ isSubmitting || !dirty || !isValid }
-            className={`button-primary ${styles.button}`}
+          <Button
+            buttonType='submit'
+            buttonStyle='primary'
+            className={styles.button}
+            disabled={isSubmitting || !dirty || !isValid}
           >
             Увійти
-          </button>
+          </Button>
 
-            <p className={styles.note}>
-              <span>Немає аккаунту?{" "}</span>
-              <Link href="/auth/register" className={styles.link}>
-                Зареєструватись
-              </Link>
-            </p>
+          <p className={styles.note}>
+            <span>Немає аккаунту?{" "}</span>
+            <Link href="/auth/register" className={styles.link}>
+              Зареєструватись
+            </Link>
+          </p>
         </Form>
         )}
       </Formik>
-
-      {/* <p className={styles.bottomText}>
-        Немає аккаунту?{" "}
-        <Link href="/auth/register" className={styles.registerLink}>
-          Зареєструватись
-        </Link>
-      </p> */}
     </>
   );
 }
