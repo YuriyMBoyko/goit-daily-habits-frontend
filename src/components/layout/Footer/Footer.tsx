@@ -14,7 +14,9 @@ export default function Footer() {
   if (isAuthPage(pathname)) {
     return (
       <footer className={css.auth_footer}>
-        <p className={css.auth_copy}>&copy; {year} {SITE_LOGO_STR}</p>
+        <Container className={css.footer_container}>
+          <p className={css.auth_copy}>&copy; {year} {SITE_LOGO_STR}</p>
+        </Container>
       </footer>
     );
   }
