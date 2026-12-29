@@ -12,6 +12,22 @@ export default function OurAuthors() {
   const [authors, setAuthors] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const [visibleCount, setVisibleCount] = useState(3);
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      setVisibleCount(window.innerWidth >= 768 ? 4 : 3);
+    };
+
+    updateVisibleCount();
+
+    window.addEventListener('resize', updateVisibleCount);
+
+    return () => {
+      window.removeEventListener('resize', updateVisibleCount);
+    }
+  }, []);
+
   useEffect(() => {
     const fetchAuthors = async () => {
       try {
