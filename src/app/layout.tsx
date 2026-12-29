@@ -33,7 +33,7 @@ type RootLayoutProps = {
 };
 
 export default async function RootLayout({ children }: RootLayoutProps) {
-//  const user = getCurrentUser();
+//  const user = await getCurrentUser();
 
   return (
     <html lang='uk' className={`${inter.variable} ${manrope.variable}`}>
