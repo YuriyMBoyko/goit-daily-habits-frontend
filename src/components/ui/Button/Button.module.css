@@ -42,8 +42,8 @@
 }
 
 @media (min-width: 1440px) {
-  .button_secondary,
-  .button_secondary_small{
+  .button_primary,
+  .button_primary_small {
     font-size: 18px;
   }
 }
