@@ -3,7 +3,7 @@
   padding-bottom: 112px;
 }
 
-.container_about {
+.container_content {
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -92,7 +92,7 @@
 }
 
 @media screen and (min-width: 1440px) {
-  .container_about {
+  .container_content {
     flex-direction: row;
   }
 
