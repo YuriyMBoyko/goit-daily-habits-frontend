@@ -69,10 +69,6 @@
   .content,
   .image_wrapper {
     flex-basis: calc((100% - 32px) / 2)
-/*
-    flex: 1 1 0;
-    min-width: 0;
-*/
   }
 
   .title {
