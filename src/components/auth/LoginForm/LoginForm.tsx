@@ -11,6 +11,7 @@ import AuthTitle from '../AuthTitle/AuthTitle';
 import FormInput from '@/components/ui/FormInput/FormInput';
 import { useAuthStore } from '@/lib/store/authStore';
 import { LoginPayload, loginUser } from '@/lib/api/auth';
+import Loader from "@/components/ui/Loader/Loader";
 import styles from './LoginForm.module.css';
 import Button from '@/components/ui/Button/Button';
 
@@ -104,10 +105,7 @@ export default function LoginForm() {
 
   return (
     <>
-      <AuthTitle 
-        title="Вхід"
-        subtitle="Раді знову бачити ефективну людину!"
-      />
+      <AuthTitle title="Вхід" subtitle="Раді знову бачити ефективну людину!" />
 
       <Formik
         initialValues={initialValues}
@@ -115,27 +113,43 @@ export default function LoginForm() {
         onSubmit={handleSubmit}
       >
         {({ isSubmitting, isValid, dirty }) => (
-        <Form className={styles.form} noValidate>
-          <FormInput ref={emailInputRef} id="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
+          <Form className={styles.form} noValidate>
+            <FormInput
+              ref={emailInputRef}
+              id="email"
+              name="email"
+              label="Пошта*"
+              placeholder="hello@podorozhnyky.ua"
+            />
 
-          <FormInput id="password" name="password" label="Пароль*" placeholder="********" type="password" />
+            <FormInput
+              id="password"
+              name="password"
+              label="Пароль*"
+              placeholder="********"
+              type="password"
+            />
 
-          <Button
-            buttonType='submit'
-            buttonStyle='primary'
-            className={styles.button}
-            disabled={isSubmitting || !dirty || !isValid}
-          >
-            Увійти
-          </Button>
+            <Button
+              buttonType="submit"
+              buttonStyle="primary"
+              className={styles.button}
+              disabled={isSubmitting || !dirty || !isValid}
+            >
+              {isSubmitting ? (
+                <Loader size="small" loaderStyle="secondary" />
+              ) : (
+                "Увійти"
+              )}
+            </Button>
 
-          <p className={styles.note}>
-            <span>Немає аккаунту?{" "}</span>
-            <Link href="/auth/register" className={styles.link}>
-              Зареєструватись
-            </Link>
-          </p>
-        </Form>
+            <p className={styles.note}>
+              <span>Немає аккаунту? </span>
+              <Link href="/auth/register" className={styles.link}>
+                Зареєструватись
+              </Link>
+            </p>
+          </Form>
         )}
       </Formik>
     </>
