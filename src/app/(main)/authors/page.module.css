@@ -1,0 +1,11 @@
+.section_daily_habits {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+@media screen and (min-width: 1440px) {
+  .section_daily_habits {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+}
