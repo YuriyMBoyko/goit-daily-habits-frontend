@@ -5,11 +5,12 @@ import toast from 'react-hot-toast';
 import { isAxiosError } from 'axios';
 import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
-import Loader from '@/components/Loader/Loader';
+import Loader from '@/components/ui/Loader/Loader';
 import { useUsers } from '@/lib/hooks/useUsers';
 import AuthorCard from '@/components/common/AuthorCard/AuthorCard';
 import Button from '@/components/ui/Button/Button';
 import css from './OurAuthors.module.css';
+import LoadMoreButton from '@/components/ui/LoadMoreButton/LoadMoreButton';
 
 const USERS_PER_PAGE_MAX = 4;
 const USERS_PER_PAGE_MIN = 3;
@@ -48,11 +49,24 @@ export default function OurAuthors() {
 //  const visibleAuthors = users.slice(0, visibleCount);
   const visibleAuthors = users.slice(0, USERS_PER_PAGE_MAX);
 
+  const handleClick = () => {
+
+  }
+
   return (
     <Section className={css.section_our_authors} id="authors">
       <Container className={css.container_our_authors}>
         <div className={css.content_wrapper}>
           <h2 className={css.title}>Наші Щоденці</h2>
+
+          <LoadMoreButton
+            buttonStyle='primary'
+            isLoading={true}
+            hasMore={true}
+            onClick={handleClick}
+            loader={<Loader size='large'/>}
+          />
+
           {(isPending || isError) ? (
             <Loader size='large' variant={isError ? 'error' : undefined}></Loader>
           ) : (
