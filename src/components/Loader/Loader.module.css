@@ -13,11 +13,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+}
+
+.default {
+  --loader-color: var(--color-electric-violet, #9a00ff);
+}
+
+.error {
+  --loader-color: var(--color-red);
 }
 
 .dot {
   border-radius: 50%;
-  background-color: var(--color-electric-violet, #9a00ff);
+  background-color: var(--loader-color);
   animation: habitPulse 1.2s infinite ease-in-out both;
 }
 

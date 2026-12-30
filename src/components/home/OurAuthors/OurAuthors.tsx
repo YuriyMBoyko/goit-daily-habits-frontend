@@ -1,22 +1,27 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Section from "@/components/layout/Section/Section";
-import Container from "@/components/layout/Container/Container";
-import { getAllUsers } from "@/lib/api/users";
-import { User } from "@/types/user";
-import css from "./OurAuthors.module.css";
+//import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import { isAxiosError } from 'axios';
+import Section from '@/components/layout/Section/Section';
+import Container from '@/components/layout/Container/Container';
+import Loader from '@/components/Loader/Loader';
+import { useUsers } from '@/lib/hooks/useUsers';
+import AuthorCard from '@/components/common/AuthorCard/AuthorCard';
+import Button from '@/components/ui/Button/Button';
+import css from './OurAuthors.module.css';
+
+const USERS_PER_PAGE_MAX = 4;
+const USERS_PER_PAGE_MIN = 3;
 
 export default function OurAuthors() {
-  const [authors, setAuthors] = useState<User[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const [visibleCount, setVisibleCount] = useState(3);
+  const { data, isPending, isError, error } = useUsers(USERS_PER_PAGE_MAX)
+/*
+  const [visibleCount, setVisibleCount] = useState(USERS_PER_PAGE_MIN);
 
   useEffect(() => {
     const updateVisibleCount = () => {
-      setVisibleCount(window.innerWidth >= 768 ? 4 : 3);
+      setVisibleCount(window.innerWidth >= 768 ? USERS_PER_PAGE_MAX : USERS_PER_PAGE_MIN);
     };
 
     updateVisibleCount();
@@ -27,62 +32,48 @@ export default function OurAuthors() {
       window.removeEventListener('resize', updateVisibleCount);
     }
   }, []);
-
-  useEffect(() => {
-    const fetchAuthors = async () => {
-      try {
-        const data = await getAllUsers({ page: 1, perPage: 5 });
-        const list = Array.isArray(data?.users) ? data.users : [];
-        setAuthors(list.slice(0, 4));
-      } catch (error) {
-        console.error("Failed to fetch authors:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchAuthors();
-  }, []);
-
-  if (!isLoading && authors.length === 0) {
-    return null;
+*/
+  if (isError) {
+    const errorMessage = (
+      isAxiosError(error) 
+      ? (error.response?.data?.message || error.response?.data?.error || error.message)
+      : error.message
+    ) || "Помилка завантаження користувачів"
+    
+    toast.error(errorMessage, { id: 'users-error' });
   }
+
+  const users = data?.pages.flatMap((page) => (Array.isArray(page?.users) ? page.users : [])) ?? [];
+
+//  const visibleAuthors = users.slice(0, visibleCount);
+  const visibleAuthors = users.slice(0, USERS_PER_PAGE_MAX);
 
   return (
     <Section className={css.section_our_authors} id="authors">
       <Container className={css.container_our_authors}>
-        <h2 className={css.title}>Наші Щоденці</h2>
+        <div className={css.content_wrapper}>
+          <h2 className={css.title}>Наші Щоденці</h2>
+          {(isPending || isError) ? (
+            <Loader size='large' variant={isError ? 'error' : undefined}></Loader>
+          ) : (
+            <ul className={css.list}>
+              {visibleAuthors.map((author, index) => (
+                <li key={author._id} className={css.list_item} data-hidden-tablet={index >= USERS_PER_PAGE_MIN ? 'true' : undefined}>
+                  <AuthorCard author={author} className={css.author_card} />
+                </li>
+              ))}
+            </ul>
+          )}
 
-        <ul className={css.list}>
-          {authors.map((author) => (
-            <li key={author._id} className={css.item}>
-              <div className={css.avatarWrapper}>
-                {author.avatarUrl ? (
-                  <img
-                    src={author.avatarUrl}
-                    alt={author.name}
-                    className={css.avatar}
-                  />
-                ) : (
-                  <div className={css.avatarFallback} aria-hidden="true">
-                    {author.name.charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </div>
-
-              <h3 className={css.name}>{author.name}</h3>
-
-              <Link href={`/authors/${author._id}`} className={css.profileBtn}>
-                Переглянути профіль
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className={css.bottomAction}>
-          <Link href="/authors" className={`button-primary ${css.allBtn}`}>
-            Переглянути всіх
-          </Link>
+          <div className={css.all_btn_wrapper}>
+            <Button
+              buttonStyle='primary'
+              href='/authors'
+              className={css.all_btn}
+            >
+              Переглянути всіх
+            </Button>
+          </div>
         </div>
       </Container>
     </Section>
