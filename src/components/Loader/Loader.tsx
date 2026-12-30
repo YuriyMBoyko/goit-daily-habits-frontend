@@ -1,21 +1,23 @@
-import styles from "./Loader.module.css";
+import styles from './Loader.module.css';
 
 interface LoaderProps {
-  size?: "small" | "medium" | "large";
+  size?: 'small' | 'medium' | 'large';
+  variant?: 'default' | 'error';
   fullScreen?: boolean;
   label?: string;
 }
 
 export default function Loader({
-  size = "medium",
+  size = 'medium',
+  variant = 'default',
   fullScreen = false,
-  label = "Завантаження...",
+  label = 'Завантаження...',
 }: LoaderProps) {
   const loaderContent = (
     <div
-      className={`${styles.wrapper} ${styles[size]}`}
-      role="status"
-      aria-live="polite"
+      className={`${styles.wrapper} ${styles[size]} ${styles[variant]}`}
+      role='status'
+      aria-live='polite'
       aria-label={label}
     >
       <span className={styles.dot} />
