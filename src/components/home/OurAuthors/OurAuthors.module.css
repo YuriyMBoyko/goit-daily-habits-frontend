@@ -1,0 +1,107 @@
+.section_our_authors {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.content_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: column;
+  gap: 48px;
+  width: 100%;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-scheme-1-text);
+  width: 100%;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.list_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.list_item[data-hidden-tablet='true'] {
+  display: none;
+}
+
+.author_card {
+  width: 100%;
+}
+
+.all_btn_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.all_btn {
+  width: 335px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 44px;
+  }
+
+  .list {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .list_item[data-hidden-tablet='true'] {
+    display: none;
+  }
+
+  .list_item {
+    flex-basis: calc((100% - 2 * 24px) / 3);
+  }
+
+  .all_btn {
+    width: 179px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section_our_authors {
+    padding: 72px 0;
+  }
+
+  .title {
+    font-size: 52px;
+  }
+
+  .list {
+    gap: 32px;
+  }
+
+  .list_item[data-hidden-tablet='true'] {
+    display: flex;
+  }
+
+  .list_item {
+    flex-basis: calc((100% - 3 * 24px) / 4);
+  }
+
+  .all_btn {
+    width: 179px;
+  }
+}
