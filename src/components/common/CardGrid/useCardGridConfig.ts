@@ -12,7 +12,7 @@ export interface ResponsiveGridProps {
   desktop: { cols: number; rows: number };
 }
 
-export function useGridConfig(config: ResponsiveGridProps): GridDeviceConfig | null {
+export function useCardGridConfig(config: ResponsiveGridProps): GridDeviceConfig | null {
   const [device, setDevice] = useState<'mobile' | 'tablet' | 'desktop' | null>(null);
 
   useEffect(() => {
