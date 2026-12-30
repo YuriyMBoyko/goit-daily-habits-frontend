@@ -39,10 +39,10 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html lang='uk' className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <TanStackProvider>
-          {/* <AuthProvider initialUser={user}> */}
-          <AuthProvider>
-            <MobileMenuProvider>
-              <Header />
+        {/* <AuthProvider initialUser={user}> */}
+        <AuthProvider>
+          <MobileMenuProvider>
+            <Header />
 
               <main className = {css.main}>
                 <CurrentUserCard />
@@ -53,19 +53,19 @@ export default async function RootLayout({ children }: RootLayoutProps) {
               <MobileMenu />
             </MobileMenuProvider>
           </AuthProvider>
-          <Toaster
-            position='top-right'
-            toastOptions={{
-              duration: 8000,
-              success: { 
-                duration: 6000,
-              },
-              error: {
-                duration: 10000,
-              },
-            }}
-          />
         </TanStackProvider>
+        <Toaster
+          position='top-right'
+          toastOptions={{
+            duration: 8000,
+            success: { 
+              duration: 6000,
+            },
+            error: {
+              duration: 10000,
+            },
+          }}
+        />
       </body>
     </html>
   );
