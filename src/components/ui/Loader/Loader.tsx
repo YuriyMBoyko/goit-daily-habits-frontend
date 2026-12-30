@@ -1,7 +1,8 @@
 import styles from './Loader.module.css';
 
-interface LoaderProps {
+export interface LoaderProps {
   size?: 'small' | 'medium' | 'large';
+  loaderStyle?: 'primary' | 'secondary';
   variant?: 'default' | 'error';
   fullScreen?: boolean;
   label?: string;
@@ -9,13 +10,14 @@ interface LoaderProps {
 
 export default function Loader({
   size = 'medium',
+  loaderStyle = 'primary',
   variant = 'default',
   fullScreen = false,
   label = 'Завантаження...',
 }: LoaderProps) {
   const loaderContent = (
     <div
-      className={`${styles.wrapper} ${styles[size]} ${styles[variant]}`}
+      className={`${styles.wrapper} ${styles[size]} ${styles[loaderStyle]} ${styles[variant]}`}
       role='status'
       aria-live='polite'
       aria-label={label}
