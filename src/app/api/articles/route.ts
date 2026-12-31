@@ -1,24 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { isAxiosError } from 'axios';
 import { nodeServer } from '../api';
 import { logErrorResponse } from '../_utils/utils';
+import { ARTICLES_PER_PAGE_MIN } from '@/consts/consts';
 
-export async function GET(req: NextRequest) {
+export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = req.nextUrl;
+    const cookieStore = await cookies();
 
-    const query: Record<string, string> = {};
-    const page = searchParams.get('page');
-    const perPage = searchParams.get('perPage');
-    const category = searchParams.get('category');
-    const type = searchParams.get('type');
+    const searchParams = request.nextUrl.searchParams;
 
-    if (page) query.page = page;
-    if (perPage) query.perPage = perPage;
-    if (category) query.category = category;
-    if (type) query.type = type;
+    const rawPerPage = searchParams.get('perPage');
+    const parsed = rawPerPage && (rawPerPage.trim() !== '') ? Number(rawPerPage) : NaN;
+    const perPage = !Number.isNaN(parsed)
+      ? Math.max(Number(parsed), ARTICLES_PER_PAGE_MIN)
+      : undefined;
 
-    const res = await nodeServer.get('/articles', { params: query });
+    const res = await nodeServer('/articles', {
+      params: {
+        page: searchParams.get('page') || undefined,
+        perPage: perPage,
+        category: searchParams.get('category') || undefined,
+        type: (searchParams.get('type') === 'popular') ? 'popular' : undefined,
+      },
+      headers: {
+        Cookie: cookieStore.toString(),
+      },
+    });
 
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
@@ -26,14 +35,10 @@ export async function GET(req: NextRequest) {
       logErrorResponse(error.response?.data);
       return NextResponse.json(
         { error: error.message, response: error.response?.data },
-        { status: error.response?.status ?? 500 },
+        { status: error.status }
       );
     }
-
     logErrorResponse({ message: (error as Error).message });
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

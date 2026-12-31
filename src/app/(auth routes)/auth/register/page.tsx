@@ -1,12 +1,14 @@
+import type { Metadata } from 'next';
+import { SITE_LOGO_STR } from '@/consts/consts';
 import RegistrationForm from "@/components/auth/RegistrationForm/RegistrationForm";
-import Container from '@/components/layout/Container/Container';
+
+export const metadata: Metadata = {
+  title: `${SITE_LOGO_STR} | Реєстрація`,
+  description: 'Сторінка реєстрації користувача',
+};
 
 export default function RegisterPage() {
   return (
-    <>
-      <Container>
-        <RegistrationForm />
-      </Container>
-    </>
+    <RegistrationForm />
   );
 }
