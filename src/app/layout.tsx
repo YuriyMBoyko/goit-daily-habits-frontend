@@ -4,6 +4,7 @@ import '@/styles/styles.css';
 import { Toaster } from 'react-hot-toast';
 import { SITE_LOGO_STR, SITE_URL } from '@/consts/consts';
 import css from './layout.module.css';
+import TanStackProvider from '@/components/common/TanStackProvider/TanStackProvider';
 import AuthProvider from '@/components/auth/AuthProvider/AuthProvider';
 import MobileMenuProvider from '@/components/layout/MobileMenuProvider/MobileMenuProvider';
 import Header from '@/components/layout/Header/Header';
@@ -36,19 +37,21 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang='uk' className={`${inter.variable} ${manrope.variable}`}>
       <body>
+        <TanStackProvider>
         {/* <AuthProvider initialUser={user}> */}
         <AuthProvider>
           <MobileMenuProvider>
             <Header />
 
-            <main className = {css.main}>
-              {children}
-            </main>
+              <main className = {css.main}>
+                {children}
+              </main>
 
-            <Footer />
-            <MobileMenu />
-          </MobileMenuProvider>
-        </AuthProvider>
+              <Footer />
+              <MobileMenu />
+            </MobileMenuProvider>
+          </AuthProvider>
+        </TanStackProvider>
         <Toaster
           position='top-right'
           toastOptions={{

@@ -13,7 +13,7 @@ export default function Join() {
   return (
     <Section className={css.section_join} id='join'>
       <Container className={css.container_join}>
-        <div className={css.banner}>
+        <div className={css.container_content}>
           {/* <Image
             className={css.background}
             src="/images/join-background.webp"

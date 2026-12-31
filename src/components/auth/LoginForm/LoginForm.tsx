@@ -20,9 +20,7 @@ const validationSchema = Yup.object({
     .email("Будь ласка, введіть дійсну поштову адресу")
 //    .max(64, "Пошта не може бути довшою за 64 символи")
     .required("Будь ласка, введіть пошту"),
-  password: Yup.string()
-//    .min(8, "Пароль має містити мінімум 8 символів")
-    .required("Будь ласка, введіть пароль"),
+  password: Yup.string(),
 });
 
 export default function LoginForm() {

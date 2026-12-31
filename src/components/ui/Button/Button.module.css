@@ -20,12 +20,13 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-/*
+
   &:not(:disabled):hover,
   &:not(:disabled):focus {
-*/
+/*
   &:hover,
   &:focus {
+*/
     color: var(--color-scheme-2-text);
     background-color: var(--color-electric-violet-lighter);
   }
@@ -42,32 +43,32 @@
 }
 
 @media (min-width: 1440px) {
-  .button_secondary,
-  .button_secondary_small{
+  .button_primary,
+  .button_primary_small {
     font-size: 18px;
   }
 }
 
 .button_primary {
   padding: 6px 12px;
-  height: 48px;
+  min-height: 48px;
 }
 
 .button_primary_small {
   padding: 4px 10px;
-  height: 35px;
+  min-height: 35px;
 }
 
 .button_primary_icon {
   padding: 6px;
-  width: 48px;
-  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }
 
 .button_primary_icon_small {
   padding: 4px;
-  width: 32px;
-  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .button_primary_icon svg,
@@ -105,12 +106,13 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-/*
+
   &:not(:disabled):hover,
   &:not(:disabled):focus {
-*/
+/*
   &:hover,
   &:focus {
+*/
     border: 1px solid var(--opacity-transparent);
     color: var(--color-white);
     background-color: var(--color-electric-violet);
@@ -138,18 +140,19 @@
 
 .button_secondary {
   padding: 6px 12px;
-  height: 48px;
+  min-height: 48px;
 }
 
 .button_secondary_small {
   padding: 4px 10px;
-  height: 35px;
-/*
+  min-height: 35px;
+
   &:not(:disabled):hover,
   &:not(:disabled):focus,
-*/
+/*
   &:hover,
   &:focus,
+*/
   &:active,
   &:disabled {
     border: 1px solid var(--opacity-neutral-darkest-5);    
@@ -162,14 +165,14 @@
 
 .button_secondary_icon {
   padding: 6px;
-  width: 48px;
-  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }
 
 .button_secondary_icon_small {
   padding: 4px;
-  width: 32px;
-  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .button_secondary_icon svg,

@@ -49,6 +49,10 @@ export const getUserProfile = async (userId: string) => {
 export const getAllUsers = async (
   params: GetUsersParams = {},
 ): Promise<UsersResponse> => {
-  const response = await nextServer.get('/users/', { params });
+  const response = await nextServer.get('/users', { params });
+  
+  if (!Array.isArray(response.data?.users)) {
+    throw new Error(response.data?.error || 'Некоректна відповідь сервера: відсутній список користувачів');
+  }
   return response.data;
 };
