@@ -10,13 +10,13 @@ interface CommonProps {
   className?: string;
 }
 
-type ButtonAsButton = CommonProps &
+export type ButtonAsButton = CommonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
     href?: undefined;
     buttonType?: 'button' | 'submit';
   };
 
-type ButtonAsLink = CommonProps &
+export type ButtonAsLink = CommonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> &
   Omit<LinkProps, 'href'> & {
     href: string;

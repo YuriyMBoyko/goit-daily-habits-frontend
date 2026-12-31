@@ -1,0 +1,149 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--color-scheme-2-foreground);
+}
+
+.image_wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-scheme-1-text);
+}
+
+.title {
+  min-height: 3em;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-scheme-1-text);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.author {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-scheme-1-text);
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-neutral-dark);
+}
+
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.view_link {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--color-scheme-1-text);
+  background-color: var(--opacity-neutral-darkest-5);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.view_link:hover,
+.view_link:focus-visible {
+  background-color: var(--opacity-neutral-darkest-15);
+}
+
+.save_button {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--color-scheme-1-text);
+  background-color: var(--opacity-neutral-darkest-5);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.save_button:hover,
+.save_button:focus-visible {
+  color: var(--color-white);
+  background-color: var(--color-electric-violet-light);
+}
+
+.save_button_active {
+  color: var(--color-white);
+  background-color: var(--color-electric-violet);
+}
+
+.save_button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .content {
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: 26px;
+  }
+}

@@ -20,12 +20,13 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-/*
+
   &:not(:disabled):hover,
   &:not(:disabled):focus {
-*/
+/*
   &:hover,
   &:focus {
+*/
     color: var(--color-scheme-2-text);
     background-color: var(--color-electric-violet-lighter);
   }
@@ -42,8 +43,8 @@
 }
 
 @media (min-width: 1440px) {
-  .button_secondary,
-  .button_secondary_small{
+  .button_primary,
+  .button_primary_small {
     font-size: 18px;
   }
 }
@@ -105,12 +106,13 @@
     border var(--transition-100),
     background-color var(--transition-100),
     opacity var(--transition-100);
-/*
+
   &:not(:disabled):hover,
   &:not(:disabled):focus {
-*/
+/*
   &:hover,
   &:focus {
+*/
     border: 1px solid var(--opacity-transparent);
     color: var(--color-white);
     background-color: var(--color-electric-violet);
@@ -144,12 +146,13 @@
 .button_secondary_small {
   padding: 4px 10px;
   height: 35px;
-/*
+
   &:not(:disabled):hover,
   &:not(:disabled):focus,
-*/
+/*
   &:hover,
   &:focus,
+*/
   &:active,
   &:disabled {
     border: 1px solid var(--opacity-neutral-darkest-5);    

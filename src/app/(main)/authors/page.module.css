@@ -1,0 +1,25 @@
+.section_daily_habits {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+}
+
+.title { 
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+@media screen and (min-width: 1440px) {
+  .section_daily_habits {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+}

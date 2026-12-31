@@ -36,3 +36,9 @@ const LOCAL_NODE_SITE_URL = 'http://localhost:3030';
 export const SITE_URL = process.env.NEXT_PUBLIC_API_URL || LOCAL_NEXT_SITE_URL;
 export const NEXT_SERVER_URL = process.env.NEXT_PUBLIC_API_URL || LOCAL_NEXT_SITE_URL;
 export const NODE_SERVER_URL = process.env.NODE_PUBLIC_API_URL || LOCAL_NODE_SITE_URL;
+
+export const USERS_PER_PAGE = 12;
+export const USERS_PER_PAGE_MIN = 5;
+
+export const ARTICLES_PER_PAGE = 10;
+export const ARTICLES_PER_PAGE_MIN = 5;

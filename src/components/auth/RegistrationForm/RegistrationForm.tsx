@@ -99,7 +99,8 @@ export default function RegistrationForm() {
 
             <Button
               type="submit"
-              className={`button-primary ${css.button}`}
+              buttonStyle='primary'
+              className={css.button}
               disabled={ isSubmitting || !dirty || !isValid }
             >
               {isSubmitting ? (
