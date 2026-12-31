@@ -6,7 +6,7 @@ import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import Loader from '@/components/ui/Loader/Loader';
 import { useUsers } from '@/lib/hooks/useUsers';
-import AuthorCard from '@/components/common/AuthorCard/AuthorCard';
+import AuthorCard from '@/components/authors/AuthorCard/AuthorCard';
 import Button from '@/components/ui/Button/Button';
 import styles from './OurAuthors.module.css';
 

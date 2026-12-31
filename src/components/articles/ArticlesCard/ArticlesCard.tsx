@@ -28,7 +28,7 @@ export default function ArticlesCard({
   isSaving = false,
   onToggleSave,
 }: ArticlesCardProps) {
-  const articleHref = `/authors/${encodeURIComponent(article._id)}`;
+  const articleHref = `/articles/${encodeURIComponent(article._id)}`;
 
   const categoryName =
     typeof article.category === 'string' ? '' : article.category.name;

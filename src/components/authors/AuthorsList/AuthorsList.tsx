@@ -7,7 +7,7 @@ import LoadMoreButton from '@/components/ui/LoadMoreButton/LoadMoreButton';
 import Loader from '@/components/ui/Loader/Loader';
 import { useCardGridConfig } from '@/components/common/CardGrid/useCardGridConfig';
 import { useUsers } from '@/lib/hooks/useUsers';
-import AuthorCard from '@/components/common/AuthorCard/AuthorCard';
+import AuthorCard from '../AuthorCard/AuthorCard';
 import styles from './AuthorsList.module.css';
 
 const GRID_CONFIG = {
