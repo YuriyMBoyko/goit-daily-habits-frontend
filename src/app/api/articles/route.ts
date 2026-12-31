@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { isAxiosError } from 'axios';
 import { nodeServer } from '../api';
 import { logErrorResponse } from '../_utils/utils';
+import { ARTICLES_PER_PAGE_MIN } from '@/consts/consts';
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,14 +11,18 @@ export async function GET(request: NextRequest) {
 
     const searchParams = request.nextUrl.searchParams;
 
-    const isPopular = String(searchParams.get('type') ?? '') === 'popular';
+    const rawPerPage = searchParams.get('perPage');
+    const parsed = rawPerPage && (rawPerPage.trim() !== '') ? Number(rawPerPage) : NaN;
+    const perPage = !Number.isNaN(parsed)
+      ? Math.max(Number(parsed), ARTICLES_PER_PAGE_MIN)
+      : undefined;
 
     const res = await nodeServer('/articles', {
       params: {
         page: searchParams.get('page') || undefined,
-        perPage: searchParams.get('perPage') || undefined,
+        perPage: perPage,
         category: searchParams.get('category') || undefined,
-        ...(isPopular && {type: 'popular'}),
+        type: (searchParams.get('type') === 'popular') ? 'popular' : undefined,
       },
       headers: {
         Cookie: cookieStore.toString(),

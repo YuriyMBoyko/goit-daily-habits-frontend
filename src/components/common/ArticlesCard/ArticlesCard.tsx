@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Article } from '@/types/article';
-import css from './ArticlesCard.module.css';
+import Button from '@/components/ui/Button/Button';
+import styles from './ArticlesCard.module.css';
 
 type ArticlesCardProps = {
   article: Article;
+  className?: string;
   isSaved?: boolean;
   isSaving?: boolean;
   onToggleSave?: (articleId: string) => void;
@@ -20,52 +23,62 @@ const formatDate = (date: string) =>
 
 export default function ArticlesCard({
   article,
+  className,
   isSaved = false,
   isSaving = false,
   onToggleSave,
 }: ArticlesCardProps) {
+  const articleHref = `/authors/${encodeURIComponent(article._id)}`;
+
   const categoryName =
-    typeof article.category === 'string' ? '' : article.category.category;
+    typeof article.category === 'string' ? '' : article.category.name;
+  const cardClassName = [styles.card, className].filter(Boolean).join(' ');
 
   return (
-    <article className={css.card}>
-      <div className={css.image_wrapper}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className={css.image}
-          src={article.img}
-          alt={article.title}
-          loading="lazy"
+    <article className={cardClassName}>
+      <div className={styles.image_wrapper}>
+        <Image
+          src={article.img?.trim() || '/placeholder_image.webp'}
+          alt={article.title?.trim() || ''}
+          fill
+          className={styles.image}
         />
       </div>
 
-      <div className={css.content}>
-        <div className={css.info}>
-          {categoryName && <p className={css.category}>{categoryName}</p>}
-          <h3 className={css.title}>{article.title}</h3>
-
-          <div className={css.meta}>
-            <p className={css.author}>{article.ownerId.name}</p>
-            <p className={css.details}>
-              <span>{formatDate(article.date)}</span>
-              <span aria-hidden="true">•</span>
-              <span className={css.rate}>
-                {article.rate}
-                <svg width={16} height={16} aria-hidden="true">
-                  <use href="/icons.svg#bookmark" />
-                </svg>
-              </span>
-            </p>
-          </div>
+      <div className={styles.content}>
+        <div className={styles.title_wrapper}>
+          {categoryName && <p className={styles.category}>{categoryName}</p>}
+          <h3 className={styles.title}>{article.title}</h3>
         </div>
 
-        <div className={css.actions}>
-          <Link className={css.view_link} href={`/articles/${article._id}`}>
+        <div className={styles.meta}>
+          <p className={styles.author}>{article.ownerId.name}</p>
+          <p className={styles.details}>
+            <span>{formatDate(article.date)}</span>
+            <span className={styles.delimiter} aria-hidden="true">•</span>
+            <span className={styles.rate}>
+              {article.rate}
+              <svg width={16} height={16} aria-hidden="true">
+                <use href="/icons.svg#bookmark" />
+              </svg>
+            </span>
+          </p>
+        </div>
+
+        <div className={styles.actions}>
+          <Button
+            buttonStyle='secondary'
+            className={styles.article_link}
+            href={articleHref}
+            aria-label={`Переглянути статтю ${article.title}`}
+          >
             Переглянути статтю
-          </Link>
-          <button
-            type="button"
-            className={`${css.save_button} ${isSaved ? css.save_button_active : ''}`}
+          </Button>
+
+          <Button
+            buttonStyle='secondary'
+            isIcon
+            className={`${styles.save_button} ${isSaved ? styles.save_button_active : ''}`}
             aria-label={isSaved ? 'Видалити зі збережених' : 'Зберегти статтю'}
             aria-pressed={isSaved}
             disabled={isSaving}
@@ -74,7 +87,7 @@ export default function ArticlesCard({
             <svg width={24} height={24} aria-hidden="true">
               <use href="/icons.svg#bookmark" />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
     </article>

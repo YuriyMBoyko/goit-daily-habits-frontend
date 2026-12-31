@@ -3,21 +3,27 @@ import { cookies } from 'next/headers';
 import { isAxiosError } from 'axios';
 import { nodeServer } from '../api';
 import { logErrorResponse } from '../_utils/utils';
-import { USERS_PER_PAGE, USERS_PER_PAGE_MIN } from '@/consts/consts';
+import { USERS_PER_PAGE_MIN } from '@/consts/consts';
 
 export async function GET(request: NextRequest) {
   try {
     const cookieStore = await cookies();
 
-    const search = request.nextUrl.searchParams.get('search') ?? '';
-    const page = Math.max(1, Number(request.nextUrl.searchParams.get('page') ?? 1));
-    const perPage = Math.max(USERS_PER_PAGE_MIN, Number(request.nextUrl.searchParams.get('perPage') ?? USERS_PER_PAGE));
+    const searchParams = request.nextUrl.searchParams;
+
+    const rawPerPage = searchParams.get('perPage');
+    const parsed = rawPerPage && (rawPerPage.trim() !== '') 
+      ? Number(rawPerPage) 
+      : NaN;
+    const perPage = !Number.isNaN(parsed)
+      ? Math.max(parsed, USERS_PER_PAGE_MIN)
+      : undefined;
 
     const res = await nodeServer('/users', {
       params: {
-        ...(search !== '' && { search }),
-        page,
+        page: searchParams.get('page') || undefined,
         perPage,
+        search: searchParams.get('search')?.trim() || undefined,
       },
       headers: {
         Cookie: cookieStore.toString(),
