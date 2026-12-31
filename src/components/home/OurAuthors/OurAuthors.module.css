@@ -35,6 +35,8 @@
   align-items: center;
   gap: 24px;
   min-width: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 .list_item[data-hidden-tablet='true'] {
@@ -43,6 +45,7 @@
 
 .author_card {
   width: 100%;
+  height: 100%;
 }
 
 .all_btn_wrapper {
@@ -76,7 +79,7 @@
   }
 
   .all_btn {
-    width: 179px;
+    width: 162px;
   }
 }
 
@@ -87,10 +90,6 @@
 
   .title {
     font-size: 52px;
-  }
-
-  .list {
-    gap: 32px;
   }
 
   .list_item[data-hidden-tablet='true'] {

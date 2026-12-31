@@ -1,4 +1,5 @@
 export interface Category {
   _id: string;
-  category: string;
+  name: string;
+  slug: string;
 }

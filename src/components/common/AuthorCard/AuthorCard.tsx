@@ -10,30 +10,29 @@ export interface AuthorCardProps {
 
 export default function AuthorCard({ author, className }: AuthorCardProps) {
   const profileHref = `/authors/${encodeURIComponent(author._id)}`;
+  const cardClassName = [styles.card, className].filter(Boolean).join(' ');
 
   return (
-    <div className={className}>
-      <div className={styles.card}>
-        <Avatar
-          className={styles.avatar}
-          src={author?.avatarUrl?.trim() || '/placeholder_image.webp'}
-          alt={`Аватар користувача ${author.name}`}
-          width={178}
-          height={178}
-        />
+    <div className={cardClassName}>
+      <Avatar
+        className={styles.avatar}
+        src={author?.avatarUrl?.trim() || '/placeholder_image.webp'}
+        alt={`Аватар користувача ${author.name}`}
+        width={178}
+        height={178}
+      />
 
-        <div className={styles.content}>
-          <h3 className={styles.author_name}>{author.name}</h3>
+      <div className={styles.content}>
+        <h3 className={styles.author_name}>{author.name}</h3>
 
-          <Button
-            buttonStyle='secondary'
-            className={styles.profile_link}
-            href={profileHref}
-            aria-label={`Переглянути профіль користувача ${author.name}`}
-          >
-            Переглянути профіль
-          </Button>
-        </div>
+        <Button
+          buttonStyle='secondary'
+          className={styles.profile_link}
+          href={profileHref}
+          aria-label={`Переглянути профіль користувача ${author.name}`}
+        >
+          Переглянути профіль
+        </Button>
       </div>
     </div>
   );

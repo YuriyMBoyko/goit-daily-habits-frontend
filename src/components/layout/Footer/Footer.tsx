@@ -72,7 +72,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li className={css.nav_item}>
-                <Link className={`link ${css.nav_link}`} href="/users">
+                <Link className={`link ${css.nav_link}`} href="/authors">
                   {SITE_LOGO_STR}
                 </Link>
               </li>
