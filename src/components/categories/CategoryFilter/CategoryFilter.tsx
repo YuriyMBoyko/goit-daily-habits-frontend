@@ -8,7 +8,7 @@ import { Category } from '@/types/category';
 import { useCategories } from '@/lib/hooks/useCategories';
 import styles from './CategoryFilter.module.css';
 
-export const ALL_CATEGORIES_SLUG = 'all';
+export const ALL_CATEGORIES_SLUG = '___all___';
 export const ALL_CATEGORIES_NAME = 'Всі статті';
 
 interface CategoryFilterProps {
@@ -69,7 +69,7 @@ export default function CategoryFilter({
               <button 
                 type='button'
                 className={[styles.button, activeSlug === item.slug && styles.is_active].filter(Boolean).join(' ')}
-                onClick ={() => onSelect(item.slug)}
+                onClick ={() => onSelect((item.slug !== ALL_CATEGORIES_SLUG) ? item.slug : '')}
                 aria-pressed={selectedCategory === item.slug}
               >
                 {item.name}

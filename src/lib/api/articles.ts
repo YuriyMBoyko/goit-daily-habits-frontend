@@ -85,7 +85,7 @@ export async function getMySavedArticles(config: {
   return {
     page: data.page,
     perPage: data.perPage,
-    totalItems: data.totalItems,
+    totalArticles: data.totalItems,
     totalPages: data.totalPages,
     articles: data.data,
   };

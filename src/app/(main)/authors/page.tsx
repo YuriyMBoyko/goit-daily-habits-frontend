@@ -2,7 +2,7 @@ import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import PageTitle from '@/components/common/PageTitle/PageTitle';
 import { SITE_LOGO_STR } from '@/consts/consts';
-import AuthorsList from '@/components/authors/AuthorsList/AuthorsList';
+import AuthorList from '@/components/authors/AuthorList/AuthorList';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -18,7 +18,7 @@ export default function AuthorsPage() {
           <PageTitle className={styles.title}>
             {SITE_LOGO_STR}
           </PageTitle>
-          <AuthorsList />
+          <AuthorList />
         </div>
       </Container>
     </Section>
