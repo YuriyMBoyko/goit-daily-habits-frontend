@@ -1,5 +1,9 @@
 import { nextServer } from './api';
-import type { CategoriesResponse } from '@/types/category';
+import { Category } from '@/types/category';
+
+export interface CategoriesResponse {
+  categories: Category[];
+}
 
 export const getCategories = async (): Promise<CategoriesResponse> => {
   const response = await nextServer.get<CategoriesResponse>('/categories');

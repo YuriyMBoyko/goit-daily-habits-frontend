@@ -59,7 +59,7 @@
 .user_profile_link {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
   flex-direction: row;
   gap: 8px;
   font-weight: 400;
@@ -70,12 +70,29 @@
 
 .avatar {
   border-radius: 100%;
+  width: 32px;
+  height: 32px;
 }
 
 .divider {
   width: 1px;
   height: 29px;
   background: var(--color-scheme-1-border);
+}
+
+.logout_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 8px;
+  background-color: transparent;
+}
+
+.logout_button svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--color-scheme-2-text);  
 }
 
 @media (min-width: 768px) {

@@ -1,0 +1,31 @@
+.content_wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+  min-height: 625px;
+}
+
+.item {
+  border: 0px solid var(--color-scheme-1-border);
+  border-radius: 16px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.load_more_button {
+  width: 153px;
+}
+
+@media (min-width: 768px) {
+  .item {
+    min-height: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .load_more_button {
+    width: 129px;
+  }
+}
