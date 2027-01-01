@@ -51,24 +51,24 @@
 
 .button_primary {
   padding: 6px 12px;
-  height: 48px;
+  min-height: 48px;
 }
 
 .button_primary_small {
   padding: 4px 10px;
-  height: 35px;
+  min-height: 35px;
 }
 
 .button_primary_icon {
   padding: 6px;
-  width: 48px;
-  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }
 
 .button_primary_icon_small {
   padding: 4px;
-  width: 32px;
-  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .button_primary_icon svg,
@@ -140,12 +140,12 @@
 
 .button_secondary {
   padding: 6px 12px;
-  height: 48px;
+  min-height: 48px;
 }
 
 .button_secondary_small {
   padding: 4px 10px;
-  height: 35px;
+  min-height: 35px;
 
   &:not(:disabled):hover,
   &:not(:disabled):focus,
@@ -165,14 +165,14 @@
 
 .button_secondary_icon {
   padding: 6px;
-  width: 48px;
-  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }
 
 .button_secondary_icon_small {
   padding: 4px;
-  width: 32px;
-  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .button_secondary_icon svg,

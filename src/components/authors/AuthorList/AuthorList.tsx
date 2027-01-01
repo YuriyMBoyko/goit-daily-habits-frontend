@@ -5,10 +5,10 @@ import { isAxiosError } from 'axios';
 import CardGrid from '@/components/common/CardGrid/CardGrid';
 import LoadMoreButton from '@/components/ui/LoadMoreButton/LoadMoreButton';
 import Loader from '@/components/ui/Loader/Loader';
-import { useCardGridConfig } from '@/components/common/CardGrid/useCardGridConfig';
+import { useGridConfig, ResponsiveGridProps } from '@/lib/hooks/useGridConfig';
 import { useUsers } from '@/lib/hooks/useUsers';
-import AuthorCard from '@/components/common/AuthorCard/AuthorCard';
-import styles from './AuthorsList.module.css';
+import AuthorCard from '../AuthorCard/AuthorCard';
+import styles from './AuthorList.module.css';
 
 const GRID_CONFIG = {
   mobile: { cols: 1, rows: 6 },
@@ -16,10 +16,18 @@ const GRID_CONFIG = {
   desktop: { cols: 4, rows: 3 },
 };
 
-export default function AuthorsList() {
-  const gridConfig = useCardGridConfig(GRID_CONFIG);
-  const isGridReady = Boolean(gridConfig);
-  const limit = gridConfig?.limit ?? 6;
+interface AuthorListProps {
+  className?: string;
+  gridConfig?: ResponsiveGridProps;
+}
+
+export default function AuthorList({
+  className,
+  gridConfig = GRID_CONFIG,
+}: AuthorListProps) {
+  const currentGridConfig = useGridConfig(gridConfig);
+  const isGridReady = Boolean(currentGridConfig);
+  const limit = currentGridConfig?.limit ?? 6;
 
   const {
     data,
@@ -29,15 +37,15 @@ export default function AuthorsList() {
     isFetchingNextPage,
     isError,
     error
-  } = useUsers(limit, Boolean(gridConfig));
-
-  console.log('AuthorsList render:', { 
+  } = useUsers(limit, Boolean(currentGridConfig));
+/*
+  console.log('AuthorList render:', { 
     isGridReady, 
     limit, 
     pagesCount: data?.pages.length,
     isFetching: isLoading,
   });
-
+*/
   const isInitialLoading = !isGridReady || isLoading;
 
   if (isError) {
@@ -51,9 +59,10 @@ export default function AuthorsList() {
   }
 
   const users = data?.pages.flatMap((page) => (Array.isArray(page?.users) ? page.users : [])) ?? [];
+  const mergedClassName = [styles.content_wrapper, className].filter(Boolean).join(' ');
 
   return (
-    <div className={styles.content_wrapper}>
+    <div className={mergedClassName}>
       <CardGrid
         columns={{ mobile: 1, tablet: 3, desktop: 4 }}
         rowGap={{ mobile: 24 }}

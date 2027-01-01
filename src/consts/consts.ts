@@ -39,3 +39,6 @@ export const NODE_SERVER_URL = process.env.NODE_PUBLIC_API_URL || LOCAL_NODE_SIT
 
 export const USERS_PER_PAGE = 12;
 export const USERS_PER_PAGE_MIN = 5;
+
+export const ARTICLES_PER_PAGE = 10;
+export const ARTICLES_PER_PAGE_MIN = 5;
