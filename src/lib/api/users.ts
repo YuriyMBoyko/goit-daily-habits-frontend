@@ -10,7 +10,7 @@ export interface GetUsersParams {
 export interface UsersResponse {
   page: number;
   perPage: number;
-  totalItems: number;
+  totalUsers: number;
   totalPages: number;
   users: User[];
 }
@@ -24,14 +24,12 @@ export interface UserProfilePagination {
   hasNextPage?: boolean;
 }
 
-export interface UserProfileResponse {
-  user: User;
+export interface UserProfileResponse extends User {
   articles: Article[];
-  pagination?: UserProfilePagination;
-  page?: number;
-  perPage?: number;
-  totalItems?: number;
-  totalPages?: number;
+  page: number;
+  perPage: number;
+  totalArticles: number;
+  totalPages: number;
 }
 
 export const getCurrentUser = async () => {

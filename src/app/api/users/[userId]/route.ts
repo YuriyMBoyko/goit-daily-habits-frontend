@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { isAxiosError } from 'axios';
 import { nodeServer } from '../../api';
 import { logErrorResponse } from '../../_utils/utils';
@@ -9,6 +10,8 @@ type RouteContext = {
 
 export async function GET(req: NextRequest, { params }: RouteContext) {
   try {
+    const cookieStore = await cookies();
+
     const { userId } = await params;
     const { searchParams } = req.nextUrl;
 
@@ -19,7 +22,12 @@ export async function GET(req: NextRequest, { params }: RouteContext) {
     if (page) query.page = page;
     if (perPage) query.perPage = perPage;
 
-    const res = await nodeServer.get(`/users/${userId}`, { params: query });
+    const res = await nodeServer.get(`/users/${userId}`, { 
+      params: query,
+      headers: {
+        Cookie: cookieStore.toString(),
+      },
+    });
 
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
