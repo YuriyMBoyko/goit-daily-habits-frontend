@@ -12,6 +12,7 @@ import toast from 'react-hot-toast';
 import { isAxiosError, AxiosError } from 'axios';
 import Link from 'next/link';
 import Button from '@/components/ui/Button/Button';
+import Loader from '@/components/ui/Loader/Loader';
 
 const schema = Yup.object({
   name: Yup.string()
@@ -89,11 +90,26 @@ export default function RegistrationForm() {
         {/* {({ isSubmitting, values, errors, touched, isValid, dirty }) => ( */}
         {({ isSubmitting, isValid, dirty }) => (
           <Form className={css.form} noValidate>
-            <FormInput id="name" name="name" label="Ім'я та Прізвище*" placeholder="Ваше ім'я та прізвище" />
+            <FormInput
+              id="name"
+              name="name"
+              label="Ім'я та Прізвище*"
+              placeholder="Ваше ім'я та прізвище"
+            />
 
-            <FormInput id="email" name="email" label="Пошта*" placeholder="hello@podorozhnyky.ua" />
+            <FormInput
+              id="email"
+              name="email"
+              label="Пошта*"
+              placeholder="hello@podorozhnyky.ua"
+            />
 
-            <FormInput id="password" name="password" label="Пароль*" placeholder="********" type="password" />
+            <FormInput
+              id="password"
+              name="password"
+              label="Пароль*"
+              placeholder="********" type="password"
+            />
 
     {/* <pre>{JSON.stringify({ values, errors, touched }, null, 2)}</pre> */}
 
@@ -104,11 +120,7 @@ export default function RegistrationForm() {
               disabled={ isSubmitting || !dirty || !isValid }
             >
               {isSubmitting ? (
-                <span
-                  className={css.loader}
-                  role="status"
-                  aria-label="Завантаження"
-                />
+                <Loader size="small" loaderStyle="secondary" />
               ) : (
                 "Зареєструватись"
               )}
