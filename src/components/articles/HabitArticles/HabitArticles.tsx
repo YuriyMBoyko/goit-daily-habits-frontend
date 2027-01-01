@@ -5,7 +5,7 @@ import { isAxiosError } from 'axios';
 import CardGrid from '@/components/common/CardGrid/CardGrid';
 import LoadMoreButton from '@/components/ui/LoadMoreButton/LoadMoreButton';
 import Loader from '@/components/ui/Loader/Loader';
-import { useCardGridConfig } from '@/components/common/CardGrid/useCardGridConfig';
+import { useGridConfig, ResponsiveGridProps } from '@/lib/hooks/useGridConfig';
 import { useArticles } from '@/lib/hooks/useArticles';
 import ArticleCard from '../ArticleCard/ArticleCard';
 import styles from './HabitArticles.module.css';
@@ -19,15 +19,17 @@ const GRID_CONFIG = {
 interface HabitArticlesProps {
   category?: string;
   className?: string;
+  gridConfig?: ResponsiveGridProps;
 }
 
 export default function HabitArticles({
   category,
   className,
+  gridConfig = GRID_CONFIG,
 }: HabitArticlesProps) {
-  const gridConfig = useCardGridConfig(GRID_CONFIG);
-  const isGridReady = Boolean(gridConfig);
-  const limit = gridConfig?.limit ?? 8;
+  const currentGridConfig = useGridConfig(gridConfig);
+  const isGridReady = Boolean(currentGridConfig);
+  const limit = currentGridConfig?.limit ?? 8;
 
   const {
     data,
@@ -37,7 +39,7 @@ export default function HabitArticles({
     isFetchingNextPage,
     isError,
     error
-  } = useArticles(limit, category, Boolean(gridConfig));
+  } = useArticles(limit, category, Boolean(currentGridConfig));
 /*
   console.log('HabitArticles render:', { 
     isGridReady, 
@@ -59,9 +61,10 @@ export default function HabitArticles({
   }
 
   const articles = data?.pages.flatMap((page) => (Array.isArray(page?.articles) ? page.articles : [])) ?? [];
+  const mergedClassName = [styles.content_wrapper, className].filter(Boolean).join(' ');
 
   return (
-    <div className={styles.content_wrapper}>
+    <div className={mergedClassName}>
       <CardGrid
         columns={{ mobile: 1, tablet: 2, desktop: 3 }}
         rowGap={{ mobile: 24 }}
