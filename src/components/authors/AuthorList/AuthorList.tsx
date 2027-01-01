@@ -8,7 +8,7 @@ import Loader from '@/components/ui/Loader/Loader';
 import { useCardGridConfig } from '@/components/common/CardGrid/useCardGridConfig';
 import { useUsers } from '@/lib/hooks/useUsers';
 import AuthorCard from '../AuthorCard/AuthorCard';
-import styles from './AuthorsList.module.css';
+import styles from './AuthorList.module.css';
 
 const GRID_CONFIG = {
   mobile: { cols: 1, rows: 6 },
@@ -16,7 +16,7 @@ const GRID_CONFIG = {
   desktop: { cols: 4, rows: 3 },
 };
 
-export default function AuthorsList() {
+export default function AuthorList() {
   const gridConfig = useCardGridConfig(GRID_CONFIG);
   const isGridReady = Boolean(gridConfig);
   const limit = gridConfig?.limit ?? 6;
@@ -30,14 +30,14 @@ export default function AuthorsList() {
     isError,
     error
   } = useUsers(limit, Boolean(gridConfig));
-
-  console.log('AuthorsList render:', { 
+/*
+  console.log('AuthorList render:', { 
     isGridReady, 
     limit, 
     pagesCount: data?.pages.length,
     isFetching: isLoading,
   });
-
+*/
   const isInitialLoading = !isGridReady || isLoading;
 
   if (isError) {

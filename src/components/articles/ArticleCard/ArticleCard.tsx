@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import type { Article } from '@/types/article';
 import Button from '@/components/ui/Button/Button';
-import styles from './ArticlesCard.module.css';
+import styles from './ArticleCard.module.css';
 
 type ArticlesCardProps = {
   article: Article;
@@ -21,7 +20,7 @@ const formatDate = (date: string) =>
     year: 'numeric',
   });
 
-export default function ArticlesCard({
+export default function ArticleCard({
   article,
   className,
   isSaved = false,
