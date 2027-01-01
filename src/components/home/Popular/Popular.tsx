@@ -6,7 +6,7 @@ import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import Loader from '@/components/ui/Loader/Loader';
 import { useArticles } from '@/lib/hooks/useArticles';
-import ArticleCard from '@/components/articles/ArticlesCard/ArticlesCard';
+import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import Button from '@/components/ui/Button/Button';
 import styles from './Popular.module.css';
 
