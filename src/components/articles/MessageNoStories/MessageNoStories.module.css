@@ -14,7 +14,7 @@
 
 .message {
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 18px;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
@@ -24,13 +24,13 @@
   max-width: 100%;
   height: auto;
   min-height: 48px;
-  font-size: 1rem;
+  font-size: 16px ;
   text-align: center;
   text-wrap: wrap;
 }
 
 .action:focus-visible {
-  outline: 2px solid var(--color-electric-violet-darker);
+  outline: 2px solid var(--color-electric-iolet-darker);
   outline-offset: 3px;
 }
 
@@ -52,10 +52,10 @@
 
 @media screen and (min-width: 1440px) {
   .message {
-    font-size: 1.625rem;
+    font-size: 26px;
   }
 
   .card .action {
-    font-size: 1.125rem;
+    font-size: 18px;
   }
 }

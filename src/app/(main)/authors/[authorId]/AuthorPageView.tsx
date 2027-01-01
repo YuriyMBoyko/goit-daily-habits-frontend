@@ -8,6 +8,7 @@ import PageTitle from '@/components/common/PageTitle/PageTitle';
 import CardGrid from '@/components/common/CardGrid/CardGrid';
 import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import LoadMoreButton from '@/components/ui/LoadMoreButton/LoadMoreButton';
+import MessageNoStories from '@/components/articles/MessageNoStories/MessageNoStories';
 import styles from './AuthorPageView.module.css';
 
 const GRID_CONFIG = {
@@ -52,6 +53,8 @@ export default function AuthorPageView({
     console.log('Реальна відповідь сервера:', data.pages[0]);
   }
 
+  const articlesHref = `/articles`;
+
   return (
     <div className={mergedClassName}>
       {(isHeaderLoading || isError) &&
@@ -69,23 +72,33 @@ export default function AuthorPageView({
           <Loader size="large" variant={isError ? 'error' : undefined} />
         ) : (
           <>
-            <CardGrid 
-              columns={{ mobile: 1, tablet: 2, desktop: 3 }}
-              gap={{ mobile: 24 }}
-            >
-              {articles.map((article) => (
-                <ArticleCard className={styles.item} key={article._id} article={article} />
-              ))}
-            </CardGrid>
+            {(articles?.length === 0) ? (
+              <MessageNoStories
+                text={'Цей користувач ще не публікував статей'}
+                buttonText={'Назад до статей'}
+                href={articlesHref}
+              />
+            ) : (
+              <>
+                <CardGrid 
+                  columns={{ mobile: 1, tablet: 2, desktop: 3 }}
+                  gap={{ mobile: 24 }}
+                >
+                  {articles.map((article) => (
+                    <ArticleCard className={styles.item} key={article._id} article={article} />
+                  ))}
+                </CardGrid>
 
-            <LoadMoreButton
-              className={styles.load_more_button}
-              buttonStyle='primary'
-              isLoading={isArticlesLoading || isFetchingNextPage}
-              hasMore={Boolean(hasNextPage)}
-              onClick={() => fetchNextPage()}
-              loader={<Loader size='large'/>}
-            />
+                <LoadMoreButton
+                  className={styles.load_more_button}
+                  buttonStyle='primary'
+                  isLoading={isArticlesLoading || isFetchingNextPage}
+                  hasMore={Boolean(hasNextPage)}
+                  onClick={() => fetchNextPage()}
+                  loader={<Loader size='large'/>}
+                />
+              </>
+            )}
           </>
         )}
       </div>

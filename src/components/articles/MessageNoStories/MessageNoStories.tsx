@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import css from './MessageNoStories.module.css';
+ import Button from '@/components/ui/Button/Button';
+import styles from './MessageNoStories.module.css';
 
 interface MessageNoStoriesProps {
   text: string;
@@ -15,11 +15,16 @@ export default function MessageNoStories({
   variant = 'default',
 }: MessageNoStoriesProps) {
   return (
-    <div className={css.card} data-variant={variant}>
-      <p className={css.message}>{text}</p>
-      <Link className={`button-primary ${css.action}`} href={href}>
+    <div className={styles.card} data-variant={variant}>
+      <p className={styles.message}>{text}</p>
+      <Button
+        buttonStyle='primary'
+        className={styles.action} 
+        href={href}
+        aria-label={buttonText}
+      >
         {buttonText}
-      </Link>
+      </Button>
     </div>
   );
 }
