@@ -1,0 +1,21 @@
+.content_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.item {
+  width: 100%;
+}
+
+.load_more_button {
+  width: 162px;
+}
+
+@media (min-width: 1440px) {
+  .load_more_button {
+    width: 139px;
+  }
+}

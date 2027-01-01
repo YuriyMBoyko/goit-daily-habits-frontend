@@ -1,0 +1,10 @@
+@layer components {
+  .articles_view {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+  }
+}
