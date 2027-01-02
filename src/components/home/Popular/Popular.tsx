@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import Loader from '@/components/ui/Loader/Loader';
@@ -8,6 +9,7 @@ import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import Button from '@/components/ui/Button/Button';
 import styles from './Popular.module.css';
 import { showErrorToast } from '@/lib/utils/handleError';
+import { toggleArticleSaved } from '@/lib/api/users';
 
 const ARTICLES_PER_PAGE_MAX = 4;
 const ARTICLES_PER_PAGE_MIN = 3;

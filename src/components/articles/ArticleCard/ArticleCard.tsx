@@ -9,12 +9,14 @@ import { useAuthStore } from '@/lib/store/authStore';
 import Loader from '@/components/ui/Loader/Loader';
 import styles from './ArticleCard.module.css';
 import { showErrorToast } from '@/lib/utils/handleError';
+import { useToggleArticleSaved } from '@/lib/hooks/useToggleArticleSaved';
 
-type ArticlesCardProps = {
+type ArticleCardProps = {
   article: Article;
   className?: string;
 //  isSaved?: boolean;
-  onToggleSave?: (articleId: string) => void;
+//  isSaving: boolean;
+  onToggleSaved?: (articleId: string, save: boolean) => void;
 };
 
 const formatDate = (date: string) =>
@@ -28,8 +30,9 @@ export default function ArticleCard({
   article,
   className,
 //  isSaved = false,
-  onToggleSave,
-}: ArticlesCardProps) {
+//  isSaving = false,
+  onToggleSaved,
+}: ArticleCardProps) {
   const articleHref = `/articles/${encodeURIComponent(article._id)}`;
   const loginHref = `/auth/login`;
   const registerHref = `/auth/register`;
@@ -44,15 +47,22 @@ export default function ArticleCard({
 
   const [ isLogoutModalOpen, setIsLogoutModalOpen ] = useState(false);
 
-  const handleToggleSaved = () => {
+  const { mutate: toggleSave, isPending } = useToggleArticleSaved();
+
+  const handleToggleSaved = async (articleId: string, save: boolean) => {
     if (!isLoggedIn) {
       setIsLogoutModalOpen(true);
     } else {
+      onToggleSaved?.(article._id, save);
       setIsSaving(true);
       try {
-        onToggleSave?.(article._id);
+        toggleSave({ articleId, save });
+        //   articleId: article._id,
+        //   save: !article.isSaved, // передаємо протилежний стан
+        // });
+        // await toggleArticleSaved(articleId, save);
       } catch(error) {
-        showErrorToast(error, 'Помилка додавання статті до обраних');
+        showErrorToast(error, 'Помилка додавання/видалення статті до/з обраних');
       } finally {
         setIsSaving(false);
       }
@@ -97,7 +107,7 @@ export default function ArticleCard({
             href={articleHref}
             aria-label={`Переглянути статтю ${article.title}`}
           >
-            {isSaving ? (
+            {isSaving && isPending ? (
               <Loader size="small" loaderStyle="primary" />
             ) : (
               'Переглянути статтю'
@@ -114,7 +124,7 @@ export default function ArticleCard({
               aria-label={article.isSaved ? 'Видалити зі збережених' : 'Зберегти статтю'}
               aria-pressed={article.isSaved}
               disabled={isSaving}
-              onClick={handleToggleSaved}
+              onClick={() => handleToggleSaved(article._id, !article.isSaved)}
             >
               <svg width={24} height={24} aria-hidden="true">
                 <use href="/icons.svg#bookmark" />

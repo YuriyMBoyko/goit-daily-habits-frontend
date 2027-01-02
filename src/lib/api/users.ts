@@ -49,12 +49,20 @@ export const getSavedArticles = async () => {
   return response.data;
 };
 
-export const saveArticle = async (articleId: string) => {
+export const toggleArticleSaved = async (articleId: string, save: boolean) => {
+  if (save) {
+    addArticleToSaved(articleId);
+  } else {
+    removeArticleFromSaved(articleId);
+  }
+}
+
+export const addArticleToSaved = async (articleId: string) => {
   const response = await nextServer.post(`/users/me/saved-articles/${articleId}`);
   return response.data;
 };
 
-export const removeSavedArticle = async (articleId: string) => {
+export const removeArticleFromSaved = async (articleId: string) => {
   const response = await nextServer.delete(`/users/me/saved-articles/${articleId}`);
   return response.data;
 };
