@@ -1,5 +1,6 @@
 import { nextServer } from './api';
 import { User } from '@/types/user';
+import { Article } from '@/types/article';
 
 export interface GetUsersParams {
   page?: number;
@@ -9,9 +10,26 @@ export interface GetUsersParams {
 export interface UsersResponse {
   page: number;
   perPage: number;
-  totalItems: number;
+  totalUsers: number;
   totalPages: number;
   users: User[];
+}
+
+export interface UserProfilePagination {
+  page: number;
+  perPage: number;
+  totalItems: number;
+  totalPages: number;
+  hasPrevPage?: boolean;
+  hasNextPage?: boolean;
+}
+
+export interface UserProfileResponse extends User {
+  articles: Article[];
+  page: number;
+  perPage: number;
+  totalArticles: number;
+  totalPages: number;
 }
 
 export const getCurrentUser = async () => {
@@ -41,14 +59,23 @@ export const removeSavedArticle = async (articleId: string) => {
   return response.data;
 };
 
-export const getUserProfile = async (userId: string) => {
-  const response = await nextServer.get(`/users/${userId}`);
+export const getUserProfile = async (
+  userId: string,
+  params: GetUsersParams = {},
+): Promise<UserProfileResponse> => {
+  const response = await nextServer.get<UserProfileResponse>(`/users/${userId}`, {
+    params,
+  });
   return response.data;
 };
 
 export const getAllUsers = async (
   params: GetUsersParams = {},
 ): Promise<UsersResponse> => {
-  const response = await nextServer.get('/users/', { params });
+  const response = await nextServer.get('/users', { params });
+  
+  if (!Array.isArray(response.data?.users)) {
+    throw new Error(response.data?.error || 'Некоректна відповідь сервера: відсутній список користувачів');
+  }
   return response.data;
 };

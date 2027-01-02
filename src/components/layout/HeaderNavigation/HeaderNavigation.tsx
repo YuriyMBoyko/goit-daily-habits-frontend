@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import css from './HeaderNavigation.module.css';
@@ -11,6 +10,7 @@ import { useMobileMenu } from '@/contexts/MobileMenuContext';
 import ConfirmModal from '@/components/common/ConfirmModal/ConfirmModal';
 import { logoutUser } from '@/lib/api/auth';
 import Button from '@/components/ui/Button/Button';
+import Avatar from '@/components/ui/Avatar/Avatar';
 
 interface HeaderNavigationProps {
   variant?: 'nav_in_header' | 'nav_in_mobile';
@@ -60,7 +60,7 @@ return (
             </Link>
           </li>
           <li className={css.nav_item}>
-            <Link className={`link ${css.nav_link}`} href="/users">
+            <Link className={`link ${css.nav_link}`} href="/authors">
               {SITE_LOGO_STR}
             </Link>
           </li>
@@ -87,12 +87,10 @@ return (
             </Button>
             <div className={css.user_profile}>
               <Link className={`${css.user_profile_link}`} href="/profile">
-                <Image
+                <Avatar
                   className={css.avatar}
                   src={user?.avatarUrl?.trim() || '/avatar-fallback.svg'}
-                  alt="User Avatar"
-                  width={32}
-                  height={32}
+                  alt={`Аватар користувача ${user?.name ?? ''}`}
                 />
                 <span className={css.user_name}>{user?.name ?? "Ім'я"}</span>
               </Link>

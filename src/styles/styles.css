@@ -1,3 +1,5 @@
+@layer reset, base, ui, components, pages;
+
 @import 'modern-normalize/modern-normalize.css';
 @import './globals.css';
 @import './common.css';

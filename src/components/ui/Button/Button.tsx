@@ -8,15 +8,16 @@ interface CommonProps {
   buttonSize?: 'normal' | 'small';
   isIcon?: boolean;
   className?: string;
+  disableEffects?: boolean;
 }
 
-type ButtonAsButton = CommonProps &
+export type ButtonAsButton = CommonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
     href?: undefined;
     buttonType?: 'button' | 'submit';
   };
 
-type ButtonAsLink = CommonProps &
+export type ButtonAsLink = CommonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> &
   Omit<LinkProps, 'href'> & {
     href: string;
@@ -31,7 +32,9 @@ export default function Button(props: ButtonProps) {
     buttonStyle = 'primary', 
     buttonSize = 'normal', 
     isIcon = false,
-    className
+    className,
+    disableEffects = false,
+    ...restProps
   } = props;
 
   const buttonClassName = [
@@ -45,23 +48,24 @@ export default function Button(props: ButtonProps) {
 
   const combinedClassName = [
     styles[buttonClassName],
-    className
+    className,
+    disableEffects ? styles.disable_effects : undefined
   ]
     .filter(Boolean)
     .join(' ');
 
 //  if (props.href !== undefined && props.href.trim() !== '') {
-  if (props.href !== undefined) {
+  if (restProps.href !== undefined) {
     const {
       href,
-      children: _children,
-      buttonStyle: _style,
-      buttonSize: _size,
-      isIcon: _isIcon,
-      buttonType: _type,
-      className: _class,
+      // children: _children,
+      // buttonStyle: _style,
+      // buttonSize: _size,
+      // isIcon: _isIcon,
+      // buttonType: _type,
+      // className: _class,
       ...linkRestProps
-    } = props;
+    } = restProps;
 
     return (
       <Link {...linkRestProps} href={href || '#'} className={combinedClassName}>
@@ -72,14 +76,14 @@ export default function Button(props: ButtonProps) {
 
   const {
     buttonType = 'button',
-    children: _children,
-    href: _href,
-    buttonStyle: _style,
-    buttonSize: _size,
-    isIcon: _isIcon,
-    className: _class,
+    // children: _children,
+    // href: _href,
+    // buttonStyle: _style,
+    // buttonSize: _size,
+    // isIcon: _isIcon,
+    // className: _class,
     ...buttonRestProps
-  } = props;
+  } = restProps;
 
   return (
     <button {...buttonRestProps} type={buttonType} className={combinedClassName}>

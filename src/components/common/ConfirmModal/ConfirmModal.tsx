@@ -5,6 +5,7 @@ import type { MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './ConfirmModal.module.css';
 import Button from '@/components/ui/Button/Button';
+import Loader from '@/components/ui/Loader/Loader';
 
 type ConfirmModalProps = {
   title: string;
@@ -125,26 +126,16 @@ export default function ConfirmModal({
             disabled={isLoading}
             aria-busy={isLoading}
           >
-            {isLoading ? (<span className={styles.loader} aria-label="Завантаження" />) : (confirmButtonText)}
-          </Button>
-          {/* <button
-            // ref={confirmButtonRef}
-            type="button"
-            className={`button-primary ${styles.button}`}
-            onClick={onConfirm}
-            disabled={isLoading}
-            aria-busy={isLoading}
-          >
-            {isLoading ? (
-              <span className={styles.loader} aria-label="Завантаження" />
+            {isLoading 
+            ? (
+              <Loader size="small" loaderStyle="secondary" />
             ) : (
               confirmButtonText
             )}
-          </button> */}
+          </Button>
         </div>
       </div>
     </div>,
     document.body
   );
 }
-
