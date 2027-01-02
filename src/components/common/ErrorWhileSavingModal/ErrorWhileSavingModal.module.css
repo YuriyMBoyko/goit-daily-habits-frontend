@@ -1,0 +1,151 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  position: relative;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 336px;
+  max-width: 768px;
+  padding: 64px 20px;
+  border-radius: 24px;
+  background-color: var(--color-scheme-2-background);
+}
+
+.close_button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-neutral-darkest);
+  cursor: pointer;
+}
+
+.close_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.title_wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--color-neutral-darkest);
+}
+
+.subtitle {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-neutral-darkest);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 24px;
+}
+
+.button {
+  width: 100%;
+}
+
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    padding: 32px;
+  }
+
+  .modal {
+    padding: 64px;
+    width: 704px;
+    max-width: 768px;
+  }
+
+  .close_button {
+    top: 32px;
+    right: 32px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 100%;
+  }
+
+  .button {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (min-width: 1440px) {
+  .modal {
+    width: 768px;
+    max-width: 768px;
+  }
+
+  .close_button {
+    top: 24px;
+    right: 24px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 20px;
+  }
+}

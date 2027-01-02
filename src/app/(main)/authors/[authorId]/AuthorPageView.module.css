@@ -36,6 +36,14 @@
   overflow: hidden;
 }
 
+.button_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+}
+
 .load_more_button {
   width: 100%;
 }
