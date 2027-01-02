@@ -133,24 +133,9 @@ export default function ConfirmModal({
               confirmButtonText
             )}
           </Button>
-          {/* <button
-            // ref={confirmButtonRef}
-            type="button"
-            className={`button-primary ${styles.button}`}
-            onClick={onConfirm}
-            disabled={isLoading}
-            aria-busy={isLoading}
-          >
-            {isLoading ? (
-              <span className={styles.loader} aria-label="Завантаження" />
-            ) : (
-              confirmButtonText
-            )}
-          </button> */}
         </div>
       </div>
     </div>,
     document.body
   );
 }
-

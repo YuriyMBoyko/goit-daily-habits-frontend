@@ -51,8 +51,6 @@ export default function CategoryFilter({
 
   const activeSlug = ((selectedCategory ?? '') === '') ? ALL_CATEGORIES_SLUG : selectedCategory;
 
-  console.log(`activeSlug is '${activeSlug}'`);
-
   const mergedClassName = [styles.category_filter, className].filter(Boolean).join(' ');
 
   return (

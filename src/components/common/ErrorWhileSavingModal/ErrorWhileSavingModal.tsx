@@ -1,86 +1,125 @@
 'use client';
 
-import { useEffect } from 'react';
-import Link from 'next/link';
-import css from './ErrorWhileSavingModal.module.css';
+import { useEffect, useCallback, useId } from 'react';
+import type { MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
+import styles from './ErrorWhileSavingModal.module.css';
+import Button from '@/components/ui/Button/Button';
 
-interface ErrorWhileSavingModalProps {
-  onClose: () => void;
-}
+type ErrorWhileSavingModalProps = {
+  title: string;
+  subtitle?: string;
+  firstButtonText: string;
+  secondButtonText: string;
+  firstButtonHref?: string;
+  secondButtonHref?: string;
+  onFirstButtonClick?: () => void;
+  onSecondButtonClick?: () => void;
+  onClose?: () => void;
+  isLoading?: boolean;
+};
 
 export default function ErrorWhileSavingModal({
+  title,
+  subtitle='',
+  firstButtonText,
+  secondButtonText,
+  firstButtonHref,
+  secondButtonHref,
+  onFirstButtonClick,
+  onSecondButtonClick,
   onClose,
+  isLoading = false,
 }: ErrorWhileSavingModalProps) {
+  const titleId = useId();
+
+  const handleFirstButtonClick = useCallback(() => {
+    onFirstButtonClick?.();
+  }, [onFirstButtonClick]);
+
+  const handleSecondButtonClick = useCallback(() => {
+    onSecondButtonClick?.();
+  }, [onSecondButtonClick]);
+
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousDocumentElementOverflow = document.documentElement.style.overflow;
 
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', handleKeyDown);
+    document.documentElement.style.overflow = 'hidden';
 
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousDocumentElementOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
 
-  return (
-    <div className={css.backdrop} onClick={onClose}>
+  function handleBackdropClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.target === event.currentTarget) {
+      onClose?.();
+    }
+  }
+
+  return createPortal(
+    <div className={styles.backdrop} onClick={handleBackdropClick}>
       <div
-        className={css.modal}
+        className={styles.modal}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="error-saving-title"
-        onClick={(event) => event.stopPropagation()}
+        aria-labelledby={titleId}
       >
         <button
           type="button"
-          className={css.close_button}
+          className={styles.close_button}
           onClick={onClose}
           aria-label="Закрити"
         >
-          <svg
-            className={css.close_icon}
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M6 6L18 18M18 6L6 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
+          <svg className={styles.close_icon} width="24" height="24" aria-hidden="true">
+            <use href={'/icons.svg#close'} />
           </svg>
         </button>
 
-        <h2 id="error-saving-title" className={css.title}>
-          Помилка під час збереження
-        </h2>
-        <p className={css.text}>
-          Щоб зберегти статтю вам треба увійти, якщо ще немає облікового запису
-          зареєструйтесь
-        </p>
+        <div className={styles.title_wrapper}>
+          <h2 id={titleId} className={styles.title}>
+            {title}
+          </h2>
+          {subtitle && (
+            <p className={styles.subtitle}>{subtitle}</p>
+          )}
+        </div>
 
-        <div className={css.actions}>
-          <Link href="/auth/login" className={css.login_link} onClick={onClose}>
-            Увійти
-          </Link>
-          <Link
-            href="/auth/register"
-            className={css.register_link}
-            onClick={onClose}
+        <div className={styles.buttons}>
+          <Button
+            buttonStyle='secondary'
+            href={firstButtonHref}
+            onClick={handleFirstButtonClick}
+            className={styles.button}
+            disabled={isLoading}
           >
-            Зареєструватись
-          </Link>
+            {firstButtonText}
+          </Button>
+
+          <Button 
+            buttonStyle='primary'
+            href={secondButtonHref}
+            onClick={handleSecondButtonClick}
+            className={styles.button}
+            disabled={isLoading}
+            aria-busy={isLoading}
+          >
+            {secondButtonText}
+          </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

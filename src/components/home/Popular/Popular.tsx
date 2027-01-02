@@ -1,7 +1,5 @@
 'use client';
 
-import toast from 'react-hot-toast';
-import { isAxiosError } from 'axios';
 import Section from '@/components/layout/Section/Section';
 import Container from '@/components/layout/Container/Container';
 import Loader from '@/components/ui/Loader/Loader';
@@ -9,6 +7,7 @@ import { useArticles } from '@/lib/hooks/useArticles';
 import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import Button from '@/components/ui/Button/Button';
 import styles from './Popular.module.css';
+import { showErrorToast } from '@/lib/utils/handleError';
 
 const ARTICLES_PER_PAGE_MAX = 4;
 const ARTICLES_PER_PAGE_MIN = 3;
@@ -17,13 +16,7 @@ export default function Popular() {
   const { data, isPending, isError, error } = useArticles(ARTICLES_PER_PAGE_MAX)
 
   if (isError) {
-    const errorMessage = (
-      isAxiosError(error) 
-      ? (error.response?.data?.message || error.response?.data?.error || error.message)
-      : error.message
-    ) || "Помилка завантаження статей"
-    
-    toast.error(errorMessage, { id: 'articles-error' });
+    showErrorToast(error, 'Помилка завантаження статей');
   }
 
   const articles = data?.pages.flatMap((page) => (Array.isArray(page?.articles) ? page.articles : [])) ?? [];

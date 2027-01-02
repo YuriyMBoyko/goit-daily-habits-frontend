@@ -12,4 +12,6 @@ export interface Article {
     name: string
   };
   date: string;
+  isSaved: boolean;
+  isAuthor: boolean;
 }

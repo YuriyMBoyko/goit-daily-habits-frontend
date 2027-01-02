@@ -21,17 +21,17 @@
     background-color var(--transition-100),
     opacity var(--transition-100);
 
-  &:not(:disabled):hover,
-  &:not(:disabled):focus {
+  &:not(.disable_effects):not(:disabled):hover,
+  &:not(.disable_effects):not(:disabled):focus {
 /*
-  &:hover,
-  &:focus {
+  &:not(.disable_effects):hover,
+  &:not(.disable_effects):focus {
 */
     color: var(--color-scheme-2-text);
     background-color: var(--color-electric-violet-lighter);
   }
 
-  &:active {
+  &:not(.disable_effects):active {
     color: var(--color-scheme-2-text);
     background: var(--color-electric-violet-light);
   }
@@ -77,9 +77,9 @@
   height: 24px;
   fill: var(--color-white);
 
-  &:not(:disabled):hover,
-  &:not(:disabled):focus,
-  &:active {
+  &:not(.disable_effects):not(:disabled):hover,
+  &:not(.disable_effects):not(:disabled):focus,
+  &:not(.disable_effects):active {
     fill: var(--color-scheme-2-text);
   }
 }
@@ -107,18 +107,18 @@
     background-color var(--transition-100),
     opacity var(--transition-100);
 
-  &:not(:disabled):hover,
-  &:not(:disabled):focus {
+  &:not(.disable_effects):not(:disabled):hover,
+  &:not(.disable_effects):not(:disabled):focus {
 /*
-  &:hover,
-  &:focus {
+  &:not(.disable_effects):hover,
+  &:not(.disable_effects):focus {
 */
     border: 1px solid var(--opacity-transparent);
     color: var(--color-white);
     background-color: var(--color-electric-violet);
   }
 
-  &:active {
+  &:not(.disable_effects):active {
     border: 1px solid var(--opacity-transparent);
     color: var(--color-white);
     background: var(--color-electric-violet-darker);
@@ -147,11 +147,11 @@
   padding: 4px 10px;
   min-height: 35px;
 
-  &:not(:disabled):hover,
-  &:not(:disabled):focus,
+  &:not(.disable_effects):not(:disabled):hover,
+  &:not(.disable_effects):not(:disabled):focus,
 /*
-  &:hover,
-  &:focus,
+  &:not(.disable_effects):hover,
+  &:not(.disable_effects):focus,
 */
   &:active,
   &:disabled {
@@ -181,9 +181,9 @@
   height: 24px;
   fill: var(--color-scheme-2-text);
 
-  &:not(:disabled):hover,
-  &:not(:disabled):focus, 
-  &:active {
+  &:not(.disable_effects):not(:disabled):hover,
+  &:not(.disable_effects):not(:disabled):focus, 
+  &:not(.disable_effects):active {
     fill: var(--color-white);
   }
 }

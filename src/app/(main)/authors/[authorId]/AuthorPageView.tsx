@@ -89,14 +89,16 @@ export default function AuthorPageView({
                   ))}
                 </CardGrid>
 
-                <LoadMoreButton
-                  className={styles.load_more_button}
-                  buttonStyle='primary'
-                  isLoading={isArticlesLoading || isFetchingNextPage}
-                  hasMore={Boolean(hasNextPage)}
-                  onClick={() => fetchNextPage()}
-                  loader={<Loader size='large'/>}
-                />
+                <div className={styles.button_wrapper}>
+                  <LoadMoreButton
+                    className={styles.load_more_button}
+                    buttonStyle='primary'
+                    isLoading={isArticlesLoading || isFetchingNextPage}
+                    hasMore={Boolean(hasNextPage)}
+                    onClick={() => fetchNextPage()}
+                    loader={<Loader size='large'/>}
+                  />
+                </div>
               </>
             )}
           </>
