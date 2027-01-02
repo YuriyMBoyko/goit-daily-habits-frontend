@@ -12,8 +12,8 @@ export default function Container({
   id,
 }: ContainerProps) {
   return (
-    <section className={`${css.container} ${className}`} id={id}>
+    <div className={`${css.container} ${className}`} id={id}>
       {children}
-    </section>
+    </div>
   );
 }

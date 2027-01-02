@@ -1,10 +1,11 @@
-import { Article } from '@/types/article'
+//import { Article } from '@/types/article'
 
 export interface User {
   _id: string;
   name: string;
   email: string;
-  avatarUrl: string;
+  avatarUrl: string | null;
   articlesAmount: number;
-  savedArticles: Article[];
+  savedArticlesAmount: number;
+//  savedArticles: Article[];
 }
