@@ -82,7 +82,7 @@ export default function ArticleCard({
             <span>{formatDate(article.date)}</span>
             <span className={styles.delimiter} aria-hidden="true">•</span>
             <span className={styles.rate}>
-              {article.rate}
+              {article.savesCount ?? '0'}
               <svg width={16} height={16} aria-hidden="true">
                 <use href="/icons.svg#bookmark" />
               </svg>
@@ -104,7 +104,7 @@ export default function ArticleCard({
             )}
           </Button>
 
-          {!article.isAuthor &&
+          {!(article.isAuthor || (article.ownerId?._id === user?._id)) &&
             <Button
               buttonStyle={isLoggedIn && article.isSaved ? 'primary' : 'secondary'}
               isIcon

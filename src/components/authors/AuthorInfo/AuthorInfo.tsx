@@ -2,15 +2,15 @@ import Avatar from '@/components/ui/Avatar/Avatar';
 import type { User } from '@/types/user';
 import styles from './AuthorInfo.module.css';
 
-export interface AuthorCardProps {
+export interface AuthorInfoProps {
   author: Pick<User, '_id' | 'name' | 'avatarUrl' | 'articlesAmount' | 'savedArticlesAmount'>;
   className?: string;
 }
 
-export default function AuthorCard({
+export default function AuthorInfo({
   author,
   className,
-}: AuthorCardProps) {
+}: AuthorInfoProps) {
   const mergedClassName = [styles.card, className].filter(Boolean).join(' ');
 
   return (
